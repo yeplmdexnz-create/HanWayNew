@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HanWay — Китайский с AI</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0a0519 0%, #1f0a3a 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background: rgba(10, 5, 25, 0.95);
+      z-index: 100;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .logo span { color: #ff3366; }
+
+    .nav a {
+      color: #ddd;
+      text-decoration: none;
+      margin-left: 30px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav a:hover { color: #ffd700; }
+
+    .badge {
+      background: linear-gradient(90deg, #ffd700, #ffaa00);
+      color: #000;
+      font-weight: 700;
+      padding: 8px 26px;
+      border-radius: 50px;
+      font-size: 15px;
+      display: inline-block;
+      margin: 30px auto 15px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    h1 .gold { color: #ffd700; }
+
+    .subtitle {
+      text-align: center;
+      font-size: 19px;
+      max-width: 740px;
+      margin: 0 auto 70px;
+      opacity: 0.92;
+      line-height: 1.45;
+    }
+
+    .plans-container {
+      display: flex;
+      justify-content: center;
+      gap: 34px;
+      flex-wrap: wrap;
+      padding: 0 20px;
+      margin-bottom: 80px;
+    }
+
+    .plan-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 26px;
+      width: 390px;
+      padding: 36px 30px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .plan-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .plan-card.gold {
+      border: 3px solid #ffd700;
+      background: linear-gradient(145deg, rgba(255,215,0,0.1), rgba(255,215,0,0.05));
+      position: relative;
+    }
+
+    .plan-card.gold::before {
+      content: "Выгодно -40%";
+      position: absolute;
+      top: -16px;
+      right: 30px;
+      background: #ffd700;
+      color: #000;
+      padding: 7px 24px;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 6px 15px rgba(255,215,0,0.6);
+    }
+
+    .plan-title { font-size: 21px; font-weight: 600; margin-bottom: 10px; }
+    .price { font-size: 58px; font-weight: 800; margin: 10px 0 6px; }
+    .price small { font-size: 24px; font-weight: 500; }
+
+    .plan-desc { opacity: 0.85; margin-bottom: 32px; font-size: 16px; }
+
+    .features li {
+      padding: 11px 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 16.2px;
+    }
+    .features li::before {
+      content: "✔️";
+      color: #00ff9d;
+      font-size: 22px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 18px;
+      border: none;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+    }
+    .btn-standard {
+      background: rgba(255,255,255,0.15);
+      color: white;
+    }
+    .btn-standard:hover { background: rgba(255,255,255,0.3); }
+
+    .btn-gold {
+      background: linear-gradient(90deg, #ffd700, #ffcc00);
+      color: #000;
+      box-shadow: 0 10px 25px rgba(255, 215, 0, 0.5);
+    }
+    .btn-gold:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(255, 215, 0, 0.6);
+    }
+
+    .start-free {
+      display: block;
+      width: 480px;
+      max-width: 92%;
+      margin: 40px auto 24px;
+      padding: 22px;
+      background: linear-gradient(90deg, #00ff88, #00dd77);
+      color: #000;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 700;
+      border-radius: 60px;
+      text-decoration: none;
+      box-shadow: 0 15px 35px rgba(0, 255, 136, 0.45);
+      transition: all 0.4s ease;
+    }
+    .start-free:hover {
+      transform: translateY(-5px) scale(1.04);
+    }
+
+    .order-section {
+      max-width: 860px;
+      margin: 0 auto 42px;
+      padding: 34px 28px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+    .order-section h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .order-section p {
+      font-size: 17px;
+      opacity: 0.88;
+      line-height: 1.6;
+    }
+
+    .cancel-info {
+      text-align: center;
+      opacity: 0.8;
+      font-size: 15.5px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: center;
+      gap: 90px;
+      flex-wrap: wrap;
+      margin: 100px 0 40px;
+    }
+
+    .footer-item {
+      text-align: center;
+    }
+    .footer-item img {
+      width: 56px;
+      height: 56px;
+      filter: brightness(1.2);
+    }
+    .footer-item div {
+      margin-top: 12px;
+      font-size: 14.5px;
+      font-weight: 500;
+    }
+
+    .copyright {
+      text-align: center;
+      padding: 30px;
+      opacity: 0.5;
+      font-size: 13px;
+    }
+
+    /* Уведомление */
+    #notification {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a0033;
+      color: #ffd700;
+      padding: 16px 28px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 1000;
+      font-weight: 500;
+    }
+
+    @media (max-width: 900px) {
+      h1 { font-size: 38px; }
+      .plans-container { gap: 24px; }
+      .plan-card { width: 340px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <div class="header">
+    <div class="logo"><span>Han</span>Way</div>
+    <div class="nav">
+      <a href="main.html">Главная</a>
+      <a href="library.html">Методика</a>
+      <a href="practice.html">Практика</a>
+      <a href="money.html">Тарифы</a>
+      <a href="profile.html">Профиль</a>
+    </div>
+  </div>
+
+  <div style="text-align:center;">
+    <div class="badge">✦ Эксклюзивный доступ</div>
+    <img src="https://via.placeholder.com/980x260/0a0519/ffffff?text=Премиум+тарифы+HanWay" alt="Тарифы HanWay" class="mx-auto mt-8 rounded-3xl shadow-2xl" style="max-width:100%; height:auto;">
+  </div>
+
+  <h1>Попробуй бесплатно <span class="gold">1</span> месяц</h1>
+  <p class="subtitle">
+    Открой полный потенциал изучения китайского языка с<br>
+    персональным AI-наставником и доступом ко всем уровням HSK.
+  </p>
+
+  <div class="plans-container">
+
+    <!-- Стандарт -->
+    <div class="plan-card">
+      <div class="plan-title">Pro</div>
+      <div class="price">300 <small>₽</small></div>
+      <div class="plan-desc">Идеально для начала пути в китайском языке</div>
+      
+      <ul class="features">
+        <li>Доступ к HSK 1-2 базовым словам</li>
+        <li>Дневной лимит карточек: 30 штук</li>
+        <li>Тренажёр письма (базовые черты)</li>
+        <li>Статистика прогресса за неделю</li>
+        <li>Сообщество HanWay</li>
+      </ul>
+
+      <button onclick="selectPlan(this)" class="btn btn-standard">Выбрать план</button>
+    </div>
+
+    <!-- Золотой -->
+    <div class="plan-card gold">
+      <div class="plan-title">Premium</div>
+      <div class="price">990 <small>₽ /мес</small></div>
+      <div class="plan-desc">Полное погружение и профессиональный подход</div>
+      
+      <ul class="features">
+        <li>Безлимитный доступ к HSK 1-6</li>
+        <li>AI-практика произношения (без лимитов)</li>
+        <li>Персональный план обучения</li>
+        <li>Ежедневные уроки с нейросетью</li>
+        <li>Премиум-поддержка 24/7</li>
+        <li>Оффлайн доступ к материалам</li>
+      </ul>
+
+      <button onclick="selectPlan(this)" class="btn btn-gold">Выбрать план</button>
+    </div>
+
+  </div>
+
+  <div id="order" class="order-section">
+    <h2>Оформление выбранного плана</h2>
+    <p id="order-text">Нажмите на кнопку «Выбрать план», чтобы перейти к оформлению и увидеть подробности.</p>
+  </div>
+
+  <a href="#order" onclick="startFree()" class="start-free">Начать бесплатный период</a>
+  <p class="cancel-info">Безопасная оплата. Можно отменить в любой момент.</p>
+
+  <div class="footer">
+    <div class="footer-item">
+      <img src="https://img.icons8.com/ios-filled/100/ffffff/shield.png" alt="">
+      <div>БЕЗОПАСНО</div>
+    </div>
+    <div class="footer-item">
+      <img src="https://img.icons8.com/ios-filled/100/ffffff/multiple-devices.png" alt="">
+      <div>МУЛЬТИПЛАТФОРМА</div>
+    </div>
+    <div class="footer-item">
+      <img src="https://img.icons8.com/ios-filled/100/ffffff/guarantee.png" alt="">
+      <div>ГАРАНТИЯ</div>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © 2024–2026 HanWay. Все права защищены.
+  </div>
+
+  <!-- Уведомление -->
+  <div id="notification">
+    ✅ Отлично! Вы выбрали план. Перенаправляем на оплату...
+  </div>
+
+  <script>
+    function selectPlan(btn) {
+      const notification = document.getElementById('notification');
+      notification.style.display = 'flex';
+      
+      setTimeout(() => {
+        notification.style.display = 'none';
+        alert('В реальном сайте здесь открылась бы страница оплаты или форма регистрации.');
+      }, 2500);
+    }
+
+    function startFree() {
+      const notification = document.getElementById('notification');
+      notification.textContent = '🎉 Бесплатный период активирован! Добро пожаловать в HanWay';
+      notification.style.display = 'flex';
+      
+      setTimeout(() => {
+        notification.style.display = 'none';
+        notification.textContent = '✅ Отлично! Вы выбрали план. Перенаправляем на оплату...';
+      }, 3000);
+    }
+
+    // Простая анимация появления при загрузке
+    window.onload = () => {
+      document.querySelectorAll('.plan-card').forEach((card, i) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        setTimeout(() => {
+          card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, 200 * i);
+      });
+    };
+  </script>
+
+</body>
+</html>

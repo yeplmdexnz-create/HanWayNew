@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HanWay — Личный кабинет</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        .progress-circle {
+            background: conic-gradient(#22c55e 0% 100%, #27272a 100% 360deg);
+        }
+        .sidebar-active {
+            background-color: #1f2937;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen">
+
+    <div class="flex h-screen">
+
+        <!-- SIDEBAR -->
+        <div class="w-72 bg-black border-r border-zinc-800 flex flex-col">
+            <div class="p-6 flex items-center gap-3 border-b border-zinc-800">
+                <div class="w-10 h-10 bg-red-600 rounded-2xl flex items-center justify-center text-2xl font-bold">H</div>
+                <span class="text-3xl font-bold tracking-tighter">HanWay</span>
+            </div>
+
+            <div class="flex-1 p-4 space-y-1">
+                <a href="main.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400">
+                    <i class="fas fa-home"></i>
+                    <span>Главная</span>
+                </a>
+                <a href="library.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400">
+                    <i class="fas fa-book"></i>
+                    <span>Обучение</span>
+                </a>
+                <a href="practice.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400">
+                    <i class="fas fa-pen-nib"></i>
+                    <span>Практика</span>
+                </a>
+                <a href="money.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>Тарифы</span>
+                </a>
+                <a href="profile.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-red-600/10 text-red-500">
+                    <i class="fas fa-user"></i>
+                    <span>Профиль</span>
+                </a>
+            </div>
+
+            <!-- Premium -->
+            <div class="mx-4 mb-6 bg-gradient-to-br from-purple-900/40 to-zinc-900 border border-purple-500/30 rounded-3xl p-5">
+                <p class="text-purple-400 text-sm font-semibold">PREMIUM</p>
+                <p class="text-sm mt-1">Открой полный доступ к HSK 6</p>
+                <button class="mt-4 w-full bg-purple-600 hover:bg-purple-700 py-3 rounded-2xl text-sm font-medium">
+                    Улучшить
+                </button>
+            </div>
+
+            <div class="p-4 border-t border-zinc-800">
+                <button class="flex items-center gap-2 text-red-500 hover:text-red-400 w-full py-3 px-4 rounded-2xl hover:bg-zinc-900">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Выйти</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex-1 overflow-auto p-8">
+            
+            <!-- Header -->
+            <div class="flex flex-col xl:flex-row justify-between items-start gap-8 mb-10">
+                <div class="flex items-center gap-6">
+                    <img src="https://via.placeholder.com/100x100/111827/ffffff?text=А" alt="Аватар пользователя" class="w-24 h-24 rounded-3xl object-cover border-2 border-red-500">
+                    <div>
+                        <h1 class="text-4xl font-bold">Привет, Александр! 👋</h1>
+                        <p class="text-zinc-400 mt-2">Сегодня отличный день, чтобы выучить пару новых иероглифов.</p>
+                        <div class="mt-4 inline-flex items-center gap-3 rounded-full bg-zinc-900 px-4 py-2 text-sm text-zinc-300">
+                            <span class="text-yellow-400">HSK 3</span> • 42 дня обучения
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <!-- Streak -->
+                    <div class="bg-zinc-900 px-6 py-4 rounded-3xl flex items-center gap-4">
+                        <div class="text-4xl">🔥</div>
+                        <div>
+                            <p class="text-sm text-zinc-400">Серия дней</p>
+                            <p class="text-xl font-bold">14 дней в ударе!</p>
+                        </div>
+                    </div>
+
+                    <button class="bg-red-600 hover:bg-red-700 px-8 py-4 rounded-3xl font-semibold flex items-center gap-3">
+                        Продолжить обучение
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress HSK -->
+            <div class="mb-12">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-semibold flex items-center gap-2">
+                        <span class="text-green-500">●</span> Прогресс HSK
+                    </h2>
+                    <a href="library.html" class="text-red-500 text-sm hover:underline">Смотреть все уровни →</a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div class="bg-zinc-900 rounded-3xl p-6">
+                        <span class="text-xs bg-green-500/20 text-green-400 px-3 py-1 rounded-full">Завершено</span>
+                        <p class="mt-6 font-semibold">HSK 1: Начальный</p>
+                        <p class="text-sm text-zinc-400">150/150 слов</p>
+                        <div class="mt-8 w-24 h-24 mx-auto rounded-full border-[10px] border-green-500 flex items-center justify-center text-3xl font-bold">100%</div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-zinc-900 rounded-3xl p-6">
+                        <span class="text-xs bg-green-500/20 text-green-400 px-3 py-1 rounded-full">Завершено</span>
+                        <p class="mt-6 font-semibold">HSK 2: Базовый</p>
+                        <p class="text-sm text-zinc-400">300/300 слов</p>
+                        <div class="mt-8 w-24 h-24 mx-auto rounded-full border-[10px] border-green-500 flex items-center justify-center text-3xl font-bold">100%</div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-zinc-900 rounded-3xl p-6">
+                        <span class="text-xs bg-yellow-500/20 text-yellow-400 px-3 py-1 rounded-full">В процессе</span>
+                        <p class="mt-6 font-semibold">HSK 3: Средний</p>
+                        <p class="text-sm text-zinc-400">390/600 слов</p>
+                        <div class="mt-8 w-24 h-24 mx-auto rounded-full border-[10px] border-yellow-500 flex items-center justify-center text-3xl font-bold text-yellow-400">65%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                
+                <!-- Activity Chart -->
+                <div class="lg:col-span-3 bg-zinc-900 rounded-3xl p-8">
+                    <h3 class="font-semibold mb-6">Активность за неделю</h3>
+                    <div class="h-80 flex items-end gap-6 pt-10">
+                        <div class="flex-1 h-1/2 bg-emerald-500/70 rounded-t"></div>
+                        <div class="flex-1 h-3/5 bg-emerald-500/70 rounded-t"></div>
+                        <div class="flex-1 h-2/5 bg-emerald-500/70 rounded-t"></div>
+                        <div class="flex-1 h-4/5 bg-emerald-500/80 rounded-t"></div>
+                        <div class="flex-1 h-5/6 bg-emerald-500 rounded-t"></div>
+                        <div class="flex-1 h-3/4 bg-emerald-500/70 rounded-t"></div>
+                        <div class="flex-1 h-2/3 bg-emerald-500/70 rounded-t"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-zinc-400 mt-3">
+                        <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="lg:col-span-2 bg-zinc-900 rounded-3xl p-8">
+                    <h3 class="font-semibold mb-6 flex items-center gap-2">
+                        <i class="fas fa-trophy text-yellow-400"></i> Последние достижения
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-4 bg-zinc-800/50 p-4 rounded-2xl">
+                            <span class="text-3xl">⭐</span>
+                            <div>
+                                <p class="font-medium">Первые шаги</p>
+                                <p class="text-sm text-zinc-400">Выучено 100 слов</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 bg-zinc-800/50 p-4 rounded-2xl">
+                            <span class="text-3xl">🖋️</span>
+                            <div>
+                                <p class="font-medium">Мастер каллиграфии</p>
+                                <p class="text-sm text-zinc-400">50 иероглифов без ошибок</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 bg-zinc-800/50 p-4 rounded-2xl">
+                            <span class="text-3xl">⚡</span>
+                            <div>
+                                <p class="font-medium">Спринтер</p>
+                                <p class="text-sm text-zinc-400">7 дней подряд в приложении</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="mt-8 w-full py-4 border border-zinc-700 hover:border-zinc-500 rounded-2xl text-sm">
+                        Все достижения (12/48)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
