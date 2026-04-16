@@ -4,23 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HanWay — Иероглиф: Вечность</title>
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         body {
             font-family: 'Inter', system-ui, sans-serif;
         }
-        .character {
-            font-size: 280px;
+
+        .character-bg {
+            font-size: 320px;
             line-height: 1;
-            opacity: 0.12;
+            opacity: 0.08;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        canvas {
+            touch-action: none;
+            cursor: crosshair;
         }
     </style>
 </head>
 <body class="bg-zinc-950 text-white">
 
-    <div class="flex h-screen">
+    <div class="flex h-screen overflow-hidden">
 
         <!-- SIDEBAR -->
         <div class="w-72 bg-black border-r border-zinc-800 flex flex-col">
@@ -29,152 +39,146 @@
                 <span class="text-3xl font-bold tracking-tighter">HanWay</span>
             </div>
 
-            <div class="flex-1 p-4 space-y-1">
-                <a href="main.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400">
-                    <i class="fas fa-home"></i><span>Главная</span>
+            <div class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="main.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
+                    <i class="fas fa-home w-5"></i><span>Главная</span>
                 </a>
-                <a href="library.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400">
-                    <i class="fas fa-book"></i><span>Обучение</span>
+                <a href="library.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
+                    <i class="fas fa-book w-5"></i><span>Обучение</span>
                 </a>
                 <a href="practice.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-red-600/10 text-red-500 font-medium">
-                    <i class="fas fa-pen-nib"></i><span>Практика</span>
+                    <i class="fas fa-pen-nib w-5"></i><span>Практика</span>
                 </a>
-                <a href="money.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400">
-                    <i class="fas fa-dollar-sign"></i><span>Тарифы</span>
+                <a href="money.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
+                    <i class="fas fa-dollar-sign w-5"></i><span>Тарифы</span>
                 </a>
-                <a href="profile.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400">
-                    <i class="fas fa-user"></i><span>Профиль</span>
+                <a href="profile.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
+                    <i class="fas fa-user w-5"></i><span>Профиль</span>
                 </a>
             </div>
 
-            <!-- Premium Block -->
             <div class="mx-4 mb-6 bg-gradient-to-br from-purple-900/30 to-zinc-900 border border-purple-500/30 rounded-3xl p-5">
                 <p class="text-purple-400 text-sm font-semibold">PREMIUM</p>
                 <p class="text-sm mt-1">Открой полный доступ к HSK 6</p>
-                <button class="mt-4 w-full bg-purple-600 hover:bg-purple-700 py-3 rounded-2xl text-sm font-medium">
+                <button class="mt-4 w-full bg-purple-600 hover:bg-purple-700 py-3 rounded-2xl text-sm font-medium transition-colors">
                     Улучшить
                 </button>
             </div>
 
-            <div class="p-4 border-t border-zinc-800">
-                <button class="flex items-center gap-2 text-red-500 hover:text-red-400 w-full py-3 px-4 rounded-2xl hover:bg-zinc-900">
+            <div class="p-4 border-t border-zinc-800 mt-auto">
+                <button class="flex items-center gap-3 text-red-500 hover:text-red-400 w-full py-3 px-4 rounded-2xl hover:bg-zinc-900 transition-colors">
                     <i class="fas fa-sign-out-alt"></i><span>Выйти</span>
                 </button>
             </div>
         </div>
 
         <!-- MAIN CONTENT -->
-        <div class="flex-1 p-8 overflow-auto">
+        <div class="flex-1 p-6 lg:p-10 overflow-auto">
             <div class="max-w-6xl mx-auto">
                 
                 <!-- Top Info -->
-                <div class="flex justify-between items-start mb-8">
+                <div class="flex flex-col md:flex-row justify-between items-start gap-6 mb-10">
                     <div>
                         <span class="bg-red-600 px-4 py-1.5 rounded-full text-sm font-medium">HSK 1</span>
-                        <h1 class="text-4xl font-bold mt-4">Иероглиф: «Вечность»</h1>
-                        <p class="text-zinc-400 text-xl mt-1">yǒng • Навсегда, вечный</p>
+                        <h1 class="text-4xl lg:text-5xl font-bold mt-4">永 — Вечность</h1>
+                        <p class="text-zinc-400 text-xl mt-1">yǒng • навсегда, вечный, постоянный</p>
                     </div>
                     
                     <div class="text-right">
-                        <p class="uppercase text-xs tracking-widest text-yellow-400 mb-1">Прогресс штрихов</p>
+                        <p class="uppercase text-xs tracking-widest text-yellow-400 mb-1">Пройдено штрихов</p>
                         <p class="text-5xl font-bold text-yellow-400">3 / 8</p>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
-                    <div class="lg:col-span-3 bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden">
-                        <img src="https://via.placeholder.com/1200x420/0e1521/ffffff?text=Практика+китайского" alt="Практика" class="w-full object-cover">
-                        <div class="p-8">
-                            <h2 class="text-3xl font-semibold mb-4">Практика, которая двигает вперёд</h2>
-                            <p class="text-zinc-400 leading-relaxed">Выполняй упражнения каждый день, тренируй произношение и порядок черт — и результат не заставит себя ждать.</p>
-                        </div>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     
-                    <!-- Большое поле с иероглифом -->
+                    <!-- Canvas Area -->
                     <div class="lg:col-span-7">
                         <div class="relative bg-zinc-900 border-2 border-yellow-500/30 rounded-3xl aspect-square flex items-center justify-center overflow-hidden">
-                            <canvas id="drawingCanvas" class="w-full h-full"></canvas>
-                            <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 pointer-events-none">
-                                <div class="border border-dashed border-yellow-500/20"></div>
-                                <div class="border border-dashed border-yellow-500/20"></div>
-                                <div class="border border-dashed border-yellow-500/20"></div>
-                                <div class="border border-dashed border-yellow-500/20"></div>
+                            
+                            <!-- Большой фоновый иероглиф -->
+                            <div class="character-bg absolute inset-0 flex items-center justify-center text-white">
+                                永
                             </div>
-                            <div class="absolute top-6 right-6 bg-yellow-400 text-black w-11 h-11 flex items-center justify-center rounded-2xl text-2xl shadow-xl">
+                            
+                            <canvas id="drawingCanvas" class="relative z-10 w-full h-full"></canvas>
+                            
+                            <!-- Grid hint -->
+                            <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 pointer-events-none opacity-30">
+                                <div class="border border-dashed border-yellow-400/30"></div>
+                                <div class="border border-dashed border-yellow-400/30"></div>
+                                <div class="border border-dashed border-yellow-400/30"></div>
+                                <div class="border border-dashed border-yellow-400/30"></div>
+                            </div>
+
+                            <div class="absolute top-6 right-6 bg-yellow-400 text-black w-12 h-12 flex items-center justify-center rounded-2xl text-3xl shadow-2xl">
                                 ★
                             </div>
                         </div>
                     </div>
 
-                    <!-- Правая колонка -->
+                    <!-- Right Panel -->
                     <div class="lg:col-span-5 space-y-6">
                         
                         <!-- Значение -->
                         <div class="bg-zinc-900 rounded-3xl p-7">
                             <div class="flex items-center gap-3 mb-4">
                                 <i class="fas fa-info-circle text-yellow-400"></i>
-                                <h3 class="font-semibold">ЗНАЧЕНИЕ</h3>
+                                <h3 class="font-semibold text-lg">Значение</h3>
                             </div>
                             <p class="text-zinc-300 leading-relaxed">
-                                Этот иероглиф считается эталонным для каллиграфии, так как содержит в себе все основные виды штрихов.
+                                Этот иероглиф — классический пример для обучения каллиграфии. Содержит почти все основные типы штрихов китайского письма.
                             </p>
                         </div>
 
-                        <!-- Параметры -->
+                        <!-- Tools -->
                         <div class="bg-zinc-900 rounded-3xl p-7">
                             <div class="flex items-center gap-3 mb-5">
                                 <i class="fas fa-sliders-h text-yellow-400"></i>
-                                <h3 class="font-semibold">ПАРАМЕТРЫ</h3>
+                                <h3 class="font-semibold text-lg">Настройки кисти</h3>
                             </div>
+                            
+                            <div class="mb-6">
+                                <div class="flex justify-between text-sm mb-3">
+                                    <span>Толщина</span>
+                                    <span id="brushSizeValue" class="font-medium text-yellow-400">12 px</span>
+                                </div>
+                                <input type="range" id="brushSlider" min="4" max="35" value="12" 
+                                       class="w-full accent-yellow-400">
+                            </div>
+
                             <div>
-                                <div class="flex justify-between text-sm mb-2">
-                                    <span>Толщина кисти</span>
-                                    <span class="font-medium text-yellow-400">12px</span>
+                                <p class="text-sm mb-3">Цвет</p>
+                                <div class="flex gap-4">
+                                    <button data-color="#ffffff" class="color-btn w-10 h-10 rounded-2xl bg-white ring-2 ring-offset-2 ring-offset-zinc-900 ring-white"></button>
+                                    <button data-color="#facc15" class="color-btn w-10 h-10 rounded-2xl bg-yellow-400"></button>
+                                    <button data-color="#ef4444" class="color-btn w-10 h-10 rounded-2xl bg-red-500"></button>
                                 </div>
-                                <div class="h-2 bg-zinc-700 rounded-full">
-                                    <div class="w-[75%] h-2 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full"></div>
-                                </div>
-                            </div>
-                            <div class="flex gap-4 mt-6">
-                                <div class="w-9 h-9 rounded-full bg-white cursor-pointer"></div>
-                                <div class="w-9 h-9 rounded-full bg-yellow-400 cursor-pointer"></div>
-                                <div class="w-9 h-9 rounded-full bg-red-500 cursor-pointer"></div>
                             </div>
                         </div>
 
                         <!-- Action Buttons -->
-                        <div class="space-y-3">
-                            <button id="drawBtn" class="w-full h-14 bg-yellow-400 hover:bg-yellow-300 transition-colors text-black font-semibold rounded-2xl flex items-center justify-center gap-3">
-                                <i class="fas fa-pencil-alt"></i>
-                                <span>Написать иероглиф</span>
+                        <div class="grid grid-cols-2 gap-4">
+                            <button id="clearBtn" class="h-14 bg-zinc-800 hover:bg-zinc-700 transition-colors font-medium rounded-2xl flex items-center justify-center gap-3">
+                                <i class="fas fa-trash"></i>
+                                <span>Очистить</span>
                             </button>
-                            <button id="orderBtn" class="w-full h-14 bg-zinc-800 hover:bg-zinc-700 transition-colors font-medium rounded-2xl flex items-center justify-center gap-3">
-                                <i class="fas fa-eye"></i>
-                                <span>Показать порядок черт</span>
-                            </button>
-                            <button id="animBtn" class="w-full h-14 bg-zinc-800 hover:bg-zinc-700 transition-colors font-medium rounded-2xl flex items-center justify-center gap-3">
-                                <i class="fas fa-play"></i>
-                                <span>Анимация написания</span>
-                            </button>
+                            
                         </div>
                     </div>
                 </div>
 
-                <!-- Bottom Pagination -->
+                <!-- Navigation -->
                 <div class="flex justify-center mt-12">
                     <div class="bg-zinc-900 px-10 py-5 rounded-3xl flex items-center gap-8">
-                        <button class="text-3xl text-zinc-400 hover:text-white transition-colors">‹</button>
-                        <div class="flex gap-4">
+                        <button class="text-4xl text-zinc-400 hover:text-white transition-colors">‹</button>
+                        <div class="flex gap-5">
                             <div class="w-4 h-4 bg-yellow-400 rounded-full"></div>
                             <div class="w-4 h-4 bg-yellow-400/30 rounded-full"></div>
                             <div class="w-4 h-4 bg-yellow-400/30 rounded-full"></div>
                             <div class="w-4 h-4 bg-yellow-400/30 rounded-full"></div>
-                            <div class="w-4 h-4 bg-yellow-400/30 rounded-full"></div>
                         </div>
-                        <button class="text-3xl text-zinc-400 hover:text-white transition-colors">›</button>
+                        <button class="text-4xl text-zinc-400 hover:text-white transition-colors">›</button>
                     </div>
                 </div>
             </div>
@@ -188,22 +192,25 @@
         let brushSize = 12;
         let brushColor = '#ffffff';
 
-        // Set canvas size
         function resizeCanvas() {
             const container = canvas.parentElement;
-            const size = Math.min(container.clientWidth, container.clientHeight);
+            const size = Math.min(container.clientWidth - 40, container.clientHeight - 40);
             canvas.width = size;
             canvas.height = size;
+            
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
             ctx.strokeStyle = brushColor;
             ctx.lineWidth = brushSize;
         }
 
-        resizeCanvas();
+        // Initial resize
+        window.addEventListener('load', () => {
+            resizeCanvas();
+        });
         window.addEventListener('resize', resizeCanvas);
 
-        // Drawing functions
+        // Drawing logic
         function startDrawing(e) {
             isDrawing = true;
             draw(e);
@@ -216,93 +223,67 @@
 
         function draw(e) {
             if (!isDrawing) return;
-            
+
             const rect = canvas.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
+            let x, y;
+
+            if (e.touches) {
+                x = e.touches[0].clientX - rect.left;
+                y = e.touches[0].clientY - rect.top;
+            } else {
+                x = e.clientX - rect.left;
+                y = e.clientY - rect.top;
+            }
+
             ctx.lineTo(x, y);
             ctx.stroke();
             ctx.beginPath();
             ctx.moveTo(x, y);
         }
 
-        // Event listeners
+        // Mouse events
         canvas.addEventListener('mousedown', startDrawing);
         canvas.addEventListener('mousemove', draw);
         canvas.addEventListener('mouseup', stopDrawing);
         canvas.addEventListener('mouseout', stopDrawing);
 
-        // Touch support
-        canvas.addEventListener('touchstart', (e) => {
-            e.preventDefault();
-            const touch = e.touches[0];
-            const mouseEvent = new MouseEvent('mousedown', {
-                clientX: touch.clientX,
-                clientY: touch.clientY
-            });
-            canvas.dispatchEvent(mouseEvent);
-        });
-
-        canvas.addEventListener('touchmove', (e) => {
-            e.preventDefault();
-            const touch = e.touches[0];
-            const mouseEvent = new MouseEvent('mousemove', {
-                clientX: touch.clientX,
-                clientY: touch.clientY
-            });
-            canvas.dispatchEvent(mouseEvent);
-        });
-
-        canvas.addEventListener('touchend', (e) => {
-            e.preventDefault();
-            const mouseEvent = new MouseEvent('mouseup');
-            canvas.dispatchEvent(mouseEvent);
-        });
+        // Touch events
+        canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDrawing(e); });
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e); });
+        canvas.addEventListener('touchend', (e) => { e.preventDefault(); stopDrawing(); });
 
         // Clear canvas
-        function clearCanvas() {
+        document.getElementById('clearBtn').addEventListener('click', () => {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
+        });
 
-        // Color picker
-        document.querySelectorAll('.w-9.h-9.rounded-full').forEach((colorBtn, index) => {
-            colorBtn.addEventListener('click', () => {
-                const colors = ['#ffffff', '#ffff00', '#ff0000'];
-                brushColor = colors[index];
+        // Brush size
+        const brushSlider = document.getElementById('brushSlider');
+        const brushSizeValue = document.getElementById('brushSizeValue');
+
+        brushSlider.addEventListener('input', () => {
+            brushSize = parseInt(brushSlider.value);
+            brushSizeValue.textContent = `${brushSize} px`;
+            ctx.lineWidth = brushSize;
+        });
+
+        // Color buttons
+        document.querySelectorAll('.color-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                brushColor = btn.dataset.color;
                 ctx.strokeStyle = brushColor;
+                
+                // Visual feedback
+                document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-yellow-400'));
+                btn.classList.add('ring-2', 'ring-offset-2', 'ring-yellow-400');
             });
         });
 
-        // Brush size slider (simulated)
-        const slider = document.querySelector('.h-2.bg-zinc-700');
-        slider.addEventListener('click', (e) => {
-            const rect = slider.getBoundingClientRect();
-            const percent = (e.clientX - rect.left) / rect.width;
-            brushSize = Math.max(5, Math.min(30, percent * 30));
-            ctx.lineWidth = brushSize;
-            const fill = slider.querySelector('div');
-            fill.style.width = `${percent * 100}%`;
-        });
-
-        // Buttons
-        document.getElementById('drawBtn').addEventListener('click', () => {
-            clearCanvas();
-            // Enable drawing
-        });
-
-        document.getElementById('orderBtn').addEventListener('click', () => {
-            // Show stroke order - for now just clear
-            clearCanvas();
-            // TODO: Implement stroke order animation
-        });
-
-        document.getElementById('animBtn').addEventListener('click', () => {
-            // Animation - for now just clear
-            clearCanvas();
-            // TODO: Implement writing animation
+        // Stroke order button (placeholder)
+        document.getElementById('strokeOrderBtn').addEventListener('click', () => {
+            alert('🎥 Анимация порядка черт в разработке...\n\nВ будущем здесь будет красивая анимация написания 永');
+            // TODO: Реализовать анимацию порядка штрихов
         });
     </script>
-
 </body>
 </html>
