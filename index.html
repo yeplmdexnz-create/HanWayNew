@@ -1,417 +1,159 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HanWay — Изучи китайский быстрее</title>
+    <title>HanWay — Вход и Регистрация</title>
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         body { font-family: 'Inter', system-ui, sans-serif; }
-        
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        .tab-active {
+            border-bottom: 3px solid #dc2626;
+            color: white;
         }
-
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-        }
-
-        .hero-video-wrapper {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .hero-video-wrapper iframe {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 120%;
-            height: 120%;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            border: none;
-        }
-
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7));
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            width: 100%;
-        }
-
-        .lantern-main {
-            filter: drop-shadow(0 25px 40px rgba(255, 120, 0, 0.7));
-        }
-        .card {
-            transition: all 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-        }
-
     </style>
 </head>
-<body class="bg-black text-white">
+<body class="bg-zinc-950 text-white min-h-screen flex items-center justify-center">
 
-    <!-- HEADER -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-lg border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-            <div class="flex items-center gap-10">
-                <a href="index.html" class="flex items-center gap-2">
-                    <div class="w-9 h-9 bg-red-600 rounded-xl flex items-center justify-center text-white font-bold text-2xl">H</div>
-                    <span class="text-3xl font-semibold tracking-tighter">HanWay</span>
-                </a>
-
-                <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium">
-                    <a href="index.html" class="hover:text-orange-400 transition-colors">Главная</a>
-                    <a href="library.html" class="hover:text-orange-400 transition-colors">Методика</a>
-                    <a href="practice.html" class="hover:text-orange-400 transition-colors">Практика</a>
-                    <a href="money.html" class="hover:text-orange-400 transition-colors">Тарифы</a>
-                    <a href="profile.html" class="hover:text-orange-400 transition-colors">Профиль</a>
-                </nav>
-            </div>
-
-            <div class="flex items-center gap-4">
-                <a href="profile.html" class="hidden md:block text-sm font-medium hover:text-white/80">Войти</a>
-                <a href="library.html" class="bg-red-600 hover:bg-red-700 px-7 py-3 rounded-full text-sm font-semibold">
-                    Начать бесплатно
-                </a>
+    <div class="max-w-md w-full mx-auto p-6">
+        <!-- Логотип -->
+        <div class="flex justify-center mb-10">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-red-600 rounded-2xl flex items-center justify-center text-4xl font-bold">H</div>
+                <span class="text-4xl font-bold tracking-tighter">HanWay</span>
             </div>
         </div>
-    </header>
 
-    <!-- HERO SECTION -->
-    <section class="hero pt-20">
-        <!-- YouTube Video Background -->
-        <div class="hero-video-wrapper">
-            <iframe src="https://www.youtube.com/embed/Tu9L38L7k20?autoplay=1&mute=1&controls=0&loop=1&playlist=Tu9L38L7k20&modestbranding=1&playsinline=1" 
-                    title="Background Video"
-                    allow="autoplay; encrypted-media" 
-                    allowfullscreen="">
-            </iframe>
+        <!-- Переключатель Вход / Регистрация -->
+        <div class="flex bg-zinc-900 rounded-3xl p-1 mb-8">
+            <button onclick="switchTab(0)" id="tab-login"
+                    class="tab-active flex-1 py-4 rounded-3xl font-semibold">Вход</button>
+            <button onclick="switchTab(1)" id="tab-register"
+                    class="flex-1 py-4 rounded-3xl font-semibold text-zinc-400">Регистрация</button>
         </div>
 
-        <!-- Tinting Overlay -->
-        <div class="hero-overlay"></div>
-
-        <!-- Content Wrapper -->
-        <div class="hero-content">
-            <div class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-12 gap-12 items-center">
+        <!-- Форма Входа -->
+        <div id="login-form">
+            <h2 class="text-3xl font-bold text-center mb-8">Добро пожаловать обратно</h2>
             
-            <!-- Left Content -->
-            <div class="md:col-span-7 space-y-8">
-                <div class="inline-flex items-center gap-2 bg-yellow-600 text-white text-sm font-semibold px-6 py-2.5 rounded-full">
-                    НОВЫЙ ПОДХОД К HSK 2026
-                </div>
-
-                <h1 class="text-6xl md:text-7xl font -bold leading-none tracking-tight">
-                    Изучи китайский<br>
-                    <span class="text-orange-500">быстрее</span>
-                </h1>
-
-                <p class="text-lg md:text-xl text-gray-300 max-w-lg leading-relaxed">
-                    Погрузитесь в премиальную среду обучения.<br>
-                    Начните говорить уже через 30 дней с помощью нашей нашей методики.
-                </p>
-
-                <div class="flex flex-wrap gap-4 pt-4">
-                        <a href="library.html" class="bg-red-600 hover:bg-red-700 transition-all px-10 py-5 rounded-2xl text-lg font-semibold inline-flex items-center gap-3">
-                        Начать бесплатно
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                    
-                    <a href="practice.html" class="border border-white/40 hover:border-white/70 transition-all px-10 py-5 rounded-2xl text-lg font-semibold inline-flex items-center justify-center">
-                        Посмотреть демо
-                    </a>
-                </div>
-
-                <div class="flex gap-12 pt-10">
-                    <div>
-                        <div class="text-4xl font-bold text-orange-400">50k+</div>
-                        <div class="text-sm text-gray-400 mt-1">студентов</div>
-                    </div>
-                    <div>
-                        <div class="text-4xl font-bold text-orange-400">98%</div>
-                        <div class="text-sm text-gray-400 mt-1">успех HSK</div>
-                    </div>
-                    <div>
-                        <div class="text-4xl font-bold text-orange-400">4.9/5</div>
-                        <div class="text-sm text-gray-400 mt-1">рейтинг</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- RIGHT SIDE - МЕСТА ДЛЯ ТВОИХ КАРТИНОК -->
-            <div class="md:col-span-5 flex justify-center relative">
-                
-                <!-- Главная большая картинка с фонарями (замени) -->
-                <img src="img/image.png" 
-                     alt="Chinese Lanterns"
-                     class="lantern-main w-full max-w-md rounded-3xl shadow-2xl"
-                     onerror="this.src='https://via.placeholder.com/600x800/1f2937/ffffff?text=Вставь+сюда+главную+картинку'">
-                
-                <!-- Комментарий: Замени путь images/main-lanterns.jpg на свою картинку -->
-
-                <!-- Дополнительная маленькая картинка (по желанию) -->
-                <img src="img/dragon.png" 
-                     alt="Small Lantern"
-                     class="absolute -top-12 -right-6 w-44 rounded-2xl shadow-xl rotate-12 opacity-90"
-                     onerror="this.src='https://via.placeholder.com/300x400/1f2937/ffffff?text=Маленькая+картинка'">
-            </div>
-        </div>
-        </div>
-    </section>
-
-    
-<!-- Removed duplicate styles and duplicate hero section -->
-    <section class="py-24 bg-black">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+            <div class="space-y-5">
                 <div>
-                    <h2 class="text-4xl md:text-5xl font-bold mb-4">Почему выбирают HanWay?</h2>
-                    <p class="text-gray-400 text-lg max-w-2xl">
-                        Мы объединили многовековую мудрость и современные технологии,<br>
-                        чтобы ваш путь к свободному китайскому был эстетичным и эффективным.
-                    </p>
+                    <label class="text-sm text-zinc-400 block mb-2">Email или телефон</label>
+                    <input type="text" id="login-email" 
+                           class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-red-500"
+                           placeholder="example@email.com">
                 </div>
-                <a href="library.html" class="text-red-500 hover:text-red-400 flex items-center gap-2 mt-6 md:mt-0 text-sm font-medium">
-                    Узнать о методике 
-                    <span class="text-xl leading-none">→</span>
-                </a>
-            </div>
-
-            <!-- Cards Grid -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div>
+                    <label class="text-sm text-zinc-400 block mb-2">Пароль</label>
+                    <input type="password" id="login-password" 
+                           class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-red-500"
+                           placeholder="••••••••">
+                </div>
                 
-                <!-- Card 1 -->
-                <div class="card bg-zinc-900/70 border border-white/5 rounded-3xl p-8 hover:border-red-500/30 group">
-                    <div class="w-12 h-12 bg-red-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-red-500/20 transition-colors">
-                        <i class="fas fa-infinity text-3xl text-red-500"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Безлимитные уроки</h3>
-                    <p class="text-gray-400 leading-relaxed">
-                        Изучайте язык в своем темпе. Никаких ограничений по времени и количеству материалов.
-                    </p>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="card bg-zinc-900/70 border border-white/5 rounded-3xl p-8 hover:border-red-500/30 group">
-                    <div class="w-12 h-12 bg-red-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-red-500/20 transition-colors">
-                        <i class="fas fa-waveform-lines text-3xl text-red-500"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Произношение</h3>
-                    <p class="text-gray-400 leading-relaxed">
-                        Наша програмное обучение поможет вам освоить тоны в реальном времени, помогая звучать как носитель.
-                    </p>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="card bg-zinc-900/70 border border-white/5 rounded-3xl p-8 hover:border-red-500/30 group">
-                    <div class="w-12 h-12 bg-red-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-red-500/20 transition-colors">
-                        <i class="fas fa-bolt text-3xl text-red-500"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Полный доступ HSK</h3>
-                    <p class="text-gray-400 leading-relaxed">
-                        От HSK 1 до HSK 6. Подготовим вас к экзамену любой сложности с гарантией результата.
-                    </p>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="card bg-zinc-900/70 border border-white/5 rounded-3xl p-8 hover:border-red-500/30 group">
-                    <div class="w-12 h-12 bg-red-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-red-500/20 transition-colors">
-                        <i class="fas fa-hand-point-right text-3xl text-red-500"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Письмо и иероглифы</h3>
-                    <p class="text-gray-400 leading-relaxed">
-                        Уникальный тренажер порядка черт с обратной связью по каллиграфии.
-                    </p>
-                </div>
-
+                <button onclick="loginUser()" 
+                        class="w-full bg-red-600 hover:bg-red-700 py-4 rounded-2xl font-semibold text-lg transition-colors">
+                    Войти
+                </button>
             </div>
-        </div>
-    </section>
-      
 
-        <!-- ==================== БЛОК ИНТЕРАКТИВНОСТЬ ==================== -->
-    <section class="py-24 bg-black">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid md:grid-cols-2 gap-16 items-center">
-                
-                <!-- Левая карточка с иероглифом -->
-                <div class="flex justify-center">
-                    <div class="character-card w-full max-w-md aspect-square rounded-3xl p-12 flex flex-col items-center justify-center relative overflow-hidden border border-yellow-500/20 bg-gradient-to-br from-zinc-950 to-black">
-                        
-                        <div class="text-[180px] md:text-[220px] font-bold leading-none text-white mb-10">
-                            你
-                        </div>
-                        
-                        <button class="w-full py-4 border border-white/30 hover:border-white/60 transition-colors rounded-2xl text-sm tracking-wider">
-                            Наведите для взаимодействия
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Правая часть -->
-                <div class="space-y-8">
-                    <div class="inline-block bg-red-600 text-white text-xs font-semibold px-5 py-2 rounded-full">
-                        ИНТЕРАКТИВНОСТЬ
-                    </div>
-
-                    <h2 class="text-5xl md:text-6xl font-bold leading-tight">
-                        Учитесь, просто<br>
-                        <span class="text-yellow-400">взаимодействуя</span>
-                    </h2>
-
-                    <p class="text-gray-300 text-lg leading-relaxed">
-                        Наши карточки — это не просто текст. Это мини-вселенная каждого слова. 
-                        Слушайте правильное произношение, практикуйте письмо и запоминайте контекст через визуальные ассоциации.
-                    </p>
-
-                    <div class="space-y-5">
-                        <div class="flex items-start gap-4">
-                            <i class="fas fa-check-circle text-emerald-500 text-2xl mt-1"></i>
-                            <p class="text-gray-200">Ассоциативное запоминание через образы</p>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <i class="fas fa-check-circle text-emerald-500 text-2xl mt-1"></i>
-                            <p class="text-gray-200">Аудио от носителей Пекинского университета</p>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <i class="fas fa-check-circle text-emerald-500 text-2xl mt-1"></i>
-                            <p class="text-gray-200">Мгновенная проверка написания черт</p>
-                        </div>
-                    </div>
-
-                    <a href="practice.html"><button class="mt-6 bg-white text-black hover:bg-gray-100 transition-colors px-10 py-5 rounded-2xl font-semibold text-lg">
-                        Попробовать тренажер
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-        <!-- ==================== ОТЗЫВ + CTA ==================== -->
-    <section class="py-20 bg-black">
-        <div class="max-w-5xl mx-auto px-6 text-center">
-            
-            <!-- Звезды -->
-            <div class="flex justify-center gap-1 text-yellow-400 text-3xl mb-6">
-                ★★★★★
-            </div>
-            
-            <!-- Отзыв -->
-            <p class="text-2xl md:text-3xl leading-tight max-w-3xl mx-auto text-gray-200 italic">
-                «HanWay изменил мое представление об изучении языков. Это не просто приложение, это эстетическое удовольствие, которое дает реальный результат.»
+            <p class="text-center text-zinc-500 text-sm mt-6">
+                Нет аккаунта? <span onclick="switchTab(1)" class="text-red-400 cursor-pointer hover:underline">Зарегистрироваться</span>
             </p>
+        </div>
+
+        <!-- Форма Регистрации -->
+        <div id="register-form" class="hidden">
+            <h2 class="text-3xl font-bold text-center mb-8">Создать аккаунт</h2>
             
-            <!-- Автор -->
-            <div class="mt-8">
-                <p class="font-semibold">Александр Волков</p>
-                <p class="text-gray-500 text-sm">ДИЗАЙНЕР, ИЗУЧАЕТ HSK 4</p>
-            </div>
-
-            <!-- Большой CTA блок -->
-            <div class="mt-20 bg-gradient-to-br from-red-900/90 to-black rounded-3xl p-16 relative overflow-hidden border border-red-500/20">
-                <div class="max-w-2xl mx-auto text-center">
-                    <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
-                        Ваш путь в Китай<br>начинается здесь
-                    </h2>
-                    <p class="text-gray-300 text-lg mb-10">
-                        Присоединяйтесь к тысячам студентов и откройте для себя новые возможности карьеры и путешествий.
-                    </p>
-                    
-                    <a href="./library.html"><button class="bg-red-600 hover:bg-red-700 transition-all px-12 py-5 rounded-2xl text-lg font-semibold">
-                        Начать обучение бесплатно
-                    </button>
-                    
-                    <p class="text-xs text-gray-500 mt-6">
-                        Карта не требуется. Отмена в любое время.
-                    </p>
+            <div class="space-y-5">
+                <div>
+                    <label class="text-sm text-zinc-400 block mb-2">Имя</label>
+                    <input type="text" id="reg-name" 
+                           class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-red-500"
+                           placeholder="Александр">
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-black border-t border-white/10 pt-16 pb-10">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-10">
+                <div>
+                    <label class="text-sm text-zinc-400 block mb-2">Email</label>
+                    <input type="email" id="reg-email" 
+                           class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-red-500"
+                           placeholder="example@email.com">
+                </div>
+                <div>
+                    <label class="text-sm text-zinc-400 block mb-2">Пароль</label>
+                    <input type="password" id="reg-password" 
+                           class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-red-500"
+                           placeholder="••••••••">
+                </div>
                 
-                <!-- Логотип + описание -->
-                <div>
-                    <div class="flex items-center gap-2 mb-4">
-                        <div class="w-8 h-8 bg-red-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">H</div>
-                        <span class="text-2xl font-semibold">HanWay</span>
-                    </div>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Премиальная платформа для глубокого изучения китайского языка. Открой свой путь в Поднебесную с HanWay.
-                    </p>
-                </div>
-
-                <!-- Обучение -->
-                <div>
-                    <h4 class="font-semibold mb-4 text-white">Обучение</h4>
-                    <ul class="space-y-3 text-gray-400 text-sm">
-                        <li><a href="library.html" class="hover:text-white transition-colors">Курсы HSK</a></li>
-                        <li><a href="practice.html" class="hover:text-white transition-colors">Тренажер письма</a></li>
-                       
-                    </ul>
-                </div>
-
-                <!-- Ресурсы -->
-                <div>
-                    <h4 class="font-semibold mb-4 text-white">Ресурсы</h4>
-                    <ul class="space-y-3 text-gray-400 text-sm">
-                        <li><a href="library.html" class="hover:text-white transition-colors">Блог</a></li>
-                        <li><a href="library.html" class="hover:text-white transition-colors">Словарь</a></li>
-                        <li><a href="profile.html" class="hover:text-white transition-colors">Поддержка</a></li>
-                    </ul>
-                </div>
-
-                <!-- Компания -->
-                <div>
-                    <h4 class="font-semibold mb-4 text-white">Компания</h4>
-                    <ul class="space-y-3 text-gray-400 text-sm">
-                        <li><a href="profile.html" class="hover:text-white transition-colors">О нас</a></li>
-                        <li><a href="profile.html" class="hover:text-white transition-colors">Карьера</a></li>
-                        <li><a href="profile.html" class="hover:text-white transition-colors">Политика конфиденциальности</a></li>
-                    </ul>
-                </div>
-
+                <button onclick="registerUser()" 
+                        class="w-full bg-red-600 hover:bg-red-700 py-4 rounded-2xl font-semibold text-lg transition-colors">
+                    Зарегистрироваться бесплатно
+                </button>
             </div>
 
-            <div class="border-t border-white/10 mt-16 pt-8 text-center text-xs text-gray-500">
-                © 2026 HanWay. Все права защищены.
-            </div>
+            <p class="text-center text-zinc-500 text-sm mt-6">
+                Уже есть аккаунт? <span onclick="switchTab(0)" class="text-red-400 cursor-pointer hover:underline">Войти</span>
+            </p>
         </div>
-    </footer>
-    </script>
+
+        <div class="text-center text-xs text-zinc-500 mt-10">
+            Нажимая кнопку, вы соглашаетесь с <span class="text-red-400 cursor-pointer hover:underline">условиями использования</span>
+        </div>
+    </div>
+
+<script>
+    function switchTab(tab) {
+        if (tab === 0) {
+            document.getElementById('login-form').classList.remove('hidden');
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('tab-login').classList.add('tab-active');
+            document.getElementById('tab-register').classList.remove('tab-active');
+        } else {
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.remove('hidden');
+            document.getElementById('tab-login').classList.remove('tab-active');
+            document.getElementById('tab-register').classList.add('tab-active');
+        }
+    }
+
+    function loginUser() {
+        const email = document.getElementById('login-email').value;
+        if (email) {
+            alert('✅ Вход выполнен успешно!\nДобро пожаловать обратно в HanWay!');
+            // В реальном проекте здесь будет редирект
+            window.location.href = "main.html";
+        } else {
+            alert('Введите email');
+        }
+    }
+
+    function registerUser() {
+        const name = document.getElementById('reg-name').value;
+        const email = document.getElementById('reg-email').value;
+        
+        if (name && email) {
+            alert(`🎉 Регистрация прошла успешно!\nДобро пожаловать, ${name}!\n\nСейчас вы будете перенаправлены на главную страницу.`);
+            window.location.href = "main.html";
+        } else {
+            alert('Пожалуйста, заполните все поля');
+        }
+    }
+
+    // Enter для отправки
+    document.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            if (!document.getElementById('login-form').classList.contains('hidden')) {
+                loginUser();
+            } else {
+                registerUser();
+            }
+        }
+    });
+</script>
 
 </body>
 </html>
-
