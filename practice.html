@@ -169,7 +169,7 @@
                                     <input type="color" id="customColor0" class="custom-color-picker w-full h-10 rounded-lg cursor-pointer mt-2" value="#ffffff">
                                 </div>
                             </div>
-
+                            
                             <!-- Action Buttons -->
                             <div class="grid grid-cols-2 gap-4">
                                 <button id="clearBtn" class="h-14 bg-zinc-800 hover:bg-zinc-700 transition-colors font-medium rounded-2xl flex items-center justify-center gap-3">
@@ -177,6 +177,7 @@
                                     <span>Очистить</span>
                                 </button>
                                 
+                               
                             </div>
                         </div>
                     </div>
@@ -283,6 +284,7 @@
                                     <span>Очистить</span>
                                 </button>
                                 
+                               
                             </div>
                         </div>
                     </div>
@@ -389,6 +391,8 @@
                                     <span>Очистить</span>
                                 </button>
                                 
+                               
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -495,6 +499,8 @@
                                     <span>Очистить</span>
                                 </button>
                                 
+                                
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -531,10 +537,10 @@
 
         const canvasContexts = {};
         const canvasStates = {
-            0: { brushSize: 12, brushColor: '#ffffff', isDrawing: false },
-            1: { brushSize: 12, brushColor: '#ffffff', isDrawing: false },
-            2: { brushSize: 12, brushColor: '#ffffff', isDrawing: false },
-            3: { brushSize: 12, brushColor: '#ffffff', isDrawing: false }
+            0: { brushSize: 12, brushColor: '#ffffff', isDrawing: false, paths: [], currentPath: null },
+            1: { brushSize: 12, brushColor: '#ffffff', isDrawing: false, paths: [], currentPath: null },
+            2: { brushSize: 12, brushColor: '#ffffff', isDrawing: false, paths: [], currentPath: null },
+            3: { brushSize: 12, brushColor: '#ffffff', isDrawing: false, paths: [], currentPath: null }
         };
 
         // Initialize all canvases
@@ -609,7 +615,7 @@
 
         // Clear buttons for all exercises
         for (let i = 0; i < totalExercises; i++) {
-            const clearBtn = document.getElementById(`clearBtn${i || ''}`);
+            const clearBtn = document.getElementById(`clearBtn${i === 0 ? '' : i + 1}`);
             if (clearBtn) {
                 clearBtn.addEventListener('click', () => {
                     const exerciseIndex = i;
