@@ -93,11 +93,17 @@
                 <!-- Top Header -->
                 <div class="flex flex-col lg:flex-row justify-between items-start gap-8 mb-10">
                     <div class="flex items-center gap-6">
-                        <img src="./img/man.png" 
-                             alt="Аватар" 
-                             class="w-28 h-28 rounded-3xl object-cover border-4 border-red-500 shadow-xl">
+                        <div class="relative">
+                            <img id="userAvatar" src="./img/man.png" 
+                                 alt="Аватар" 
+                                 class="w-28 h-28 rounded-3xl object-cover border-4 border-red-500 shadow-xl">
+                            <label for="avatarUpload" class="absolute bottom-0 right-0 bg-red-600 hover:bg-red-700 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer transition-colors">
+                                <i class="fas fa-camera text-white text-sm"></i>
+                            </label>
+                            <input type="file" id="avatarUpload" accept="image/*" class="hidden">
+                        </div>
                         <div>
-                            <h1 class="text-4xl font-bold">Привет, Александр! 👋</h1>
+                            <h1 id="userGreeting" class="text-4xl font-bold">Привет, Александр! 👋</h1>
                             <p class="text-zinc-400 mt-1">Сегодня отличный день, чтобы выучить пару новых иероглифов.</p>
                             <div class="mt-4 inline-flex items-center gap-3 bg-zinc-900 px-5 py-2.5 rounded-full text-sm">
                                 <span class="text-yellow-400 font-medium">HSK 3</span> 
@@ -224,6 +230,31 @@
             </div>
         </div>
     </div>
+
+<script>
+    // Load user data from localStorage
+    window.addEventListener('load', function() {
+        const userName = localStorage.getItem('userName') || 'Пользователь';
+        const userAvatar = localStorage.getItem('userAvatar') || './img/man.png';
+        
+        document.getElementById('userGreeting').textContent = `Привет, ${userName}! 👋`;
+        document.getElementById('userAvatar').src = userAvatar;
+    });
+
+    // Handle avatar upload
+    document.getElementById('avatarUpload').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataURL = e.target.result;
+                document.getElementById('userAvatar').src = dataURL;
+                localStorage.setItem('userAvatar', dataURL);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
 
 </body>
 </html>

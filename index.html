@@ -42,6 +42,12 @@
             
             <div class="space-y-5">
                 <div>
+                    <label class="text-sm text-zinc-400 block mb-2">Имя</label>
+                    <input type="text" id="login-name" 
+                           class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-red-500"
+                           placeholder="Александр">
+                </div>
+                <div>
                     <label class="text-sm text-zinc-400 block mb-2">Email или телефон</label>
                     <input type="text" id="login-email" 
                            class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-red-500"
@@ -121,13 +127,16 @@
     }
 
     function loginUser() {
+        const name = document.getElementById('login-name').value;
         const email = document.getElementById('login-email').value;
-        if (email) {
+        if (name && email) {
+            localStorage.setItem('userName', name);
+            localStorage.setItem('userEmail', email);
             alert('✅ Вход выполнен успешно!\nДобро пожаловать обратно в HanWay!');
             // В реальном проекте здесь будет редирект
             window.location.href = "main.html";
         } else {
-            alert('Введите email');
+            alert('Введите имя и email');
         }
     }
 
@@ -136,6 +145,8 @@
         const email = document.getElementById('reg-email').value;
         
         if (name && email) {
+            localStorage.setItem('userName', name);
+            localStorage.setItem('userEmail', email);
             alert(`🎉 Регистрация прошла успешно!\nДобро пожаловать, ${name}!\n\nСейчас вы будете перенаправлены на главную страницу.`);
             window.location.href = "main.html";
         } else {
