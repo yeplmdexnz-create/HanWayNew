@@ -94,25 +94,43 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 1000);
 
     // 7. XP System
+    const updateSidebarUI = () => {
+        const xp = parseInt(localStorage.getItem('userXP') || '0');
+        const level = parseInt(localStorage.getItem('userLevel') || '1');
+        const nextLevelXP = level * 1000;
+        const percent = (xp / nextLevelXP) * 100;
+
+        const sideLevel = document.getElementById('sideLevel');
+        const sideXPBar = document.getElementById('sideXPBar');
+        const sideXPText = document.getElementById('sideXPText');
+
+        if (sideLevel) sideLevel.textContent = `Lvl ${level}`;
+        if (sideXPBar) sideXPBar.style.width = `${percent}%`;
+        if (sideXPText) sideXPText.textContent = `${xp} / ${nextLevelXP} XP`;
+    };
+
     window.addXP = (amount) => {
         let xp = parseInt(localStorage.getItem('userXP') || '0');
         let level = parseInt(localStorage.getItem('userLevel') || '1');
 
         xp += amount;
-        const nextLevelXP = level * 1000;
+        let nextLevelXP = level * 1000;
 
         if (xp >= nextLevelXP) {
-            level++;
             xp -= nextLevelXP;
+            level++;
             localStorage.setItem('userLevel', level);
             window.showToast(`🎉 УРОВЕНЬ ПОВЫШЕН! Теперь вы ${level} уровня!`, 'success');
         }
 
         localStorage.setItem('userXP', xp);
         window.showToast(`+${amount} XP получено`, 'info');
-
+        
+        updateSidebarUI();
         logActivity();
     };
+
+    updateSidebarUI();
 
     // 8. Logout Handler
     const logoutBtn = document.getElementById('logoutBtn');
@@ -128,6 +146,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const unprotected = ['index.html', 'main.html', ''];
     if (!unprotected.includes(currentPath) && localStorage.getItem('isLoggedIn') !== 'true') {
         window.location.href = 'index.html';
+    }
+
+    // 10. Auth Check for Login Page (Redirect to main if logged in)
+    if (window.location.pathname.endsWith('index.html') || window.location.pathname === '/' || window.location.pathname.endsWith('/')) {
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = 'main.html';
+        }
     }
 });
 

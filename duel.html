@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HanWay — Ultra Duel</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --duel-player: var(--accent);
+            --duel-opponent: var(--text-secondary);
+            --duel-accent-glow: var(--accent-glow);
+        }
+
+        [data-theme="dark"] .radar-circle {
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+
+        [data-theme="dark"] .radar-sweep {
+            opacity: 0.1;
+        }
+
+        [data-theme="dark"] .overlay-countdown {
+            background: rgba(15, 15, 15, 0.95);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow: hidden;
+            font-family: 'Outfit', sans-serif;
+            transition: var(--transition);
+        }
+
+        /* Sidebar override to match global style */
+        .sidebar-link {
+            color: var(--text-secondary);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 1.25rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .sidebar-link i {
+            color: inherit;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: var(--accent-glow);
+            color: var(--accent);
+        }
+
+        .sidebar-link.active i {
+            color: var(--accent);
+        }
+
+        /* Ambient Background */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 10% 10%, var(--accent-glow) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, var(--accent-glow) 0%, transparent 40%);
+            z-index: -1;
+        }
+
+        /* Floating Characters Background */
+        .floating-chars-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .dragon-spirit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            max-width: 800px;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 0;
+            filter: grayscale(1) brightness(2);
+            animation: dragonPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes dragonPulse {
+
+            0%,
+            100% {
+                opacity: 0.03;
+                transform: translate(-50%, -52%) scale(1);
+            }
+
+            50% {
+                opacity: 0.07;
+                transform: translate(-50%, -48%) scale(1.05);
+            }
+        }
+
+        .f-char {
+            position: absolute;
+            font-size: 120px;
+            font-weight: 900;
+            color: var(--accent);
+            opacity: 0.03;
+            animation: float-slow 20s linear infinite;
+        }
+
+        @keyframes float-slow {
+            from {
+                transform: translateY(110vh) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(-20vh) rotate(360deg);
+            }
+        }
+
+        /* Radar Animation */
+        .radar-container {
+            position: relative;
+            width: 340px;
+            height: 340px;
+        }
+
+        .radar-circle {
+            position: absolute;
+            inset: 0;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+        }
+
+        .radar-circle:nth-child(2) {
+            transform: scale(0.7);
+            opacity: 0.6;
+        }
+
+        .radar-circle:nth-child(3) {
+            transform: scale(0.4);
+            opacity: 0.4;
+        }
+
+        .radar-sweep {
+            position: absolute;
+            inset: 0;
+            background: conic-gradient(from 0deg, transparent 0deg, var(--accent) 40deg, transparent 41deg);
+            border-radius: 50%;
+            animation: sweep 4s linear infinite;
+            opacity: 0.15;
+        }
+
+        @keyframes sweep {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .radar-pulse {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 40px var(--accent);
+            z-index: 5;
+        }
+
+        .radar-blip {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: blip 4s infinite;
+        }
+
+        @keyframes blip {
+
+            0%,
+            40% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.5);
+            }
+        }
+
+        /* Live Feed Card */
+        .live-feed {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 300px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            z-index: 10;
+        }
+
+        .feed-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .feed-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Stats Card Left */
+        .stats-card {
+            position: absolute;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 240px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            z-index: 10;
+        }
+
+        /* Character Card Main */
+        .char-card-main {
+            font-size: 160px;
+            font-weight: 900;
+            color: var(--text-primary);
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.05));
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Options */
+        .duel-option {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 28px;
+            font-size: 22px;
+            font-weight: 800;
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+            box-shadow: var(--shadow);
+            color: var(--text-primary);
+        }
+
+        .duel-option:hover {
+            border-color: var(--accent);
+            transform: translateY(-8px);
+            box-shadow: var(--glow);
+        }
+
+        .duel-option.correct {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .duel-option.wrong {
+            background: #EF4444;
+            color: white;
+            border-color: #EF4444;
+        }
+
+        /* Progress Bars */
+        .duel-bar {
+            height: 16px;
+            background: var(--bg-primary);
+            border-radius: 99px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .duel-progress-p1 {
+            background: var(--accent);
+            box-shadow: var(--glow);
+            transition: width 0.5s ease;
+        }
+
+        .duel-progress-p2 {
+            background: var(--text-secondary);
+            transition: width 0.5s ease;
+        }
+
+        /* Overlays */
+        .overlay-countdown {
+            position: fixed;
+            inset: 0;
+            background: rgba(249, 245, 235, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 220px;
+            font-weight: 900;
+            color: var(--accent);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .overlay-countdown.active {
+            opacity: 1;
+        }
+
+        .battle-card-shell {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+    </style>
+</head>
+
+<body class="h-screen overflow-hidden">
+    <div class="ambient-bg"></div>
+    <div class="floating-chars-bg" id="bgChars"></div>
+
+    <div class="flex h-full">
+        <!-- SIDEBAR -->
+        <aside class="w-80 glass border-r border-border flex flex-col z-50">
+            <div class="p-8">
+                <a href="main.html" class="logo-container">
+                    <img src="img/icon.png" alt="HanWay" class="h-20 w-auto object-contain">
+                </a>
+            </div>
+            <nav class="flex-1 px-4 space-y-2">
+                <a href="main.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-home w-6"></i> Главная
+                </a>
+                <a href="duel.html" class="sidebar-link active flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-bolt-lightning w-6"></i> Дуэль
+                </a>
+                <a href="library.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-book w-6"></i> Библиотека
+                </a>
+                <a href="practice.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-pen-nib w-6"></i> Практика
+                </a>
+                <a href="money.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-dollar-sign w-6"></i> Тарифы
+                </a>
+                <a href="profile.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-user w-6"></i> Профиль
+                </a>
+            </nav>
+
+            <div class="p-6 border-t border-border mt-auto">
+                <div class="px-4 py-3 bg-accent/5 rounded-2xl mb-4 border border-accent/10">
+                    <p class="text-[10px] font-black text-accent uppercase tracking-widest mb-1">HanWay</p>
+                    <p class="text-xs font-bold text-secondary">Наше мастерство — ваш успех</p>
+                </div>
+                <button id="logoutBtn"
+                    class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold w-full text-left">
+                    <i class="fas fa-sign-out-alt w-6"></i> Выйти
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 relative flex flex-col items-center justify-center p-12">
+
+            <!-- PHASE 1: LOBBY -->
+            <div id="lobby" class="w-full h-full flex flex-col items-center justify-center space-y-12">
+
+                <div class="text-center space-y-4">
+                    <h1 class="text-5xl md:text-8xl font-black tracking-tighter text-primary">Битва Иероглифов</h1>
+                    <p class="text-secondary text-lg md:text-2xl font-medium tracking-widest uppercase">Мастерство • Скорость • Победа</p>
+                </div>
+
+                <div class="radar-container" id="radar">
+                    <div class="radar-circle"></div>
+                    <div class="radar-circle"></div>
+                    <div class="radar-circle"></div>
+                    <div class="radar-sweep"></div>
+                    <div class="radar-pulse"></div>
+
+                    <div class="radar-blip" style="top: 25%; left: 35%;"></div>
+                    <div class="radar-blip" style="top: 55%; left: 75%; animation-delay: 1.2s;"></div>
+                    <div class="radar-blip" style="top: 75%; left: 25%; animation-delay: 2.5s;"></div>
+
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <img id="myAvatar" src="./img/duelphoto.png"
+                            class="w-32 h-32 rounded-[48px] border-8 border-white shadow-2xl p-0.5 bg-accent object-cover">
+                    </div>
+                </div>
+
+                <!-- Live Feed Right -->
+                <div class="live-feed space-y-6">
+                    <div class="flex items-center justify-between border-b border-border pb-4">
+                        <span class="text-xs font-black text-accent uppercase tracking-widest">Арена LIVE</span>
+                        <span class="flex items-center gap-2 text-xs font-bold text-red-500">
+                            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> ПРЯМО СЕЙЧАС
+                        </span>
+                    </div>
+                    <div class="space-y-4" id="liveFeedItems">
+                        <div class="feed-item text-sm">
+                            <img src="https://ui-avatars.com/api/?name=W.Long&background=random"
+                                class="w-8 h-8 rounded-xl">
+                            <div>
+                                <p class="font-bold">Wang Long</p>
+                                <p class="text-[10px] text-secondary">Стрик 5 побед!</p>
+                            </div>
+                        </div>
+                        <div class="feed-item text-sm">
+                            <img src="https://ui-avatars.com/api/?name=Sofia&background=random"
+                                class="w-8 h-8 rounded-xl">
+                            <div>
+                                <p class="font-bold">Sofia M.</p>
+                                <p class="text-[10px] text-accent">Вышла в Топ-10</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Left -->
+                <div class="stats-card space-y-6">
+                    <div class="text-center">
+                        <p class="text-[10px] font-black text-secondary uppercase tracking-[0.2em] mb-1">Ваш ранг</p>
+                        <p class="text-3xl font-black text-primary">Мастер II</p>
+                    </div>
+                    <div class="h-px bg-border"></div>
+                    <div class="flex justify-between text-center">
+                        <div>
+                            <p class="text-[10px] font-bold text-secondary uppercase">Победы</p>
+                            <p class="text-xl font-black text-accent">128</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-secondary uppercase">Винрейт</p>
+                            <p class="text-xl font-black text-primary">74%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="searchStatus" class="flex flex-col items-center space-y-8">
+                    <div id="searchingMsg"
+                        class="flex items-center gap-4 text-accent font-black uppercase tracking-[0.5em] text-sm animate-pulse">
+                        <i class="fas fa-wifi"></i> Поиск соперников...
+                    </div>
+                    <button onclick="startSearch()" id="searchBtn"
+                        class="btn-premium px-20 py-8 text-3xl shadow-[0_30px_60px_rgba(22,101,52,0.25)]">
+                        Начать битву
+                    </button>
+                </div>
+            </div>
+
+            <!-- PHASE 2: BATTLE -->
+            <div id="battle" class="hidden w-full h-full flex flex-col justify-between max-w-6xl">
+                <!-- Players -->
+                <div class="w-full flex items-center justify-between gap-16">
+                    <div class="flex-1 battle-card-shell space-y-6">
+                        <div class="flex items-center gap-6">
+                            <img id="p1Avatar" src="./img/man.png"
+                                class="w-20 h-20 rounded-[28px] border-4 border-accent shadow-lg">
+                            <div>
+                                <p class="text-2xl font-black" id="p1Name">Вы</p>
+                                <p class="text-accent font-bold tracking-widest" id="p1Score">0 XP</p>
+                            </div>
+                        </div>
+                        <div class="duel-bar">
+                            <div id="p1Progress" class="duel-progress-p1 h-full w-0"></div>
+                        </div>
+                    </div>
+
+                    <div class="vs-text">VS</div>
+
+                    <div class="flex-1 battle-card-shell space-y-6 text-right">
+                        <div class="flex items-center gap-6 justify-end">
+                            <div>
+                                <p class="text-2xl font-black" id="p2Name">ShadowMaster</p>
+                                <p class="text-secondary font-bold tracking-widest" id="p2Score">0 XP</p>
+                            </div>
+                            <img id="p2Avatar" src="https://ui-avatars.com/api/?name=Shadow&background=78716C&color=fff"
+                                class="w-20 h-20 rounded-[28px] border-4 border-secondary shadow-lg">
+                        </div>
+                        <div class="duel-bar">
+                            <div id="p2Progress" class="duel-progress-p2 h-full w-0" style="float: right;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arena -->
+                <div class="flex-1 flex flex-col items-center justify-center space-y-16">
+                    <div class="text-center">
+                        <p class="text-secondary font-bold uppercase tracking-[0.6em] mb-6 text-sm">Распознайте иероглиф
+                        </p>
+                        <div id="mainChar" class="char-card-main">永</div>
+                        <p id="pinyinHint" class="text-accent text-4xl font-black mt-8 tracking-[0.2em]">yǒng</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-10 w-full max-w-4xl" id="options"></div>
+                </div>
+
+                <!-- Round -->
+                <div class="w-full flex justify-center">
+                    <div class="px-16 py-6 bg-white/80 backdrop-blur-2xl border border-border rounded-[32px] shadow-xl">
+                        <p class="font-black text-secondary uppercase tracking-[0.3em] text-sm">Раунд <span
+                                id="roundCount" class="text-accent">1</span> / 10</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 3: RESULT -->
+            <div id="result" class="hidden flex flex-col items-center space-y-12">
+                <div id="resultAura" class="relative">
+                    <div class="absolute inset-0 bg-accent blur-[120px] opacity-25"></div>
+                    <div id="resultIcon" class="text-[200px] relative z-10">🏆</div>
+                </div>
+                <div class="text-center space-y-4">
+                    <h2 class="text-9xl font-black tracking-tighter uppercase italic" id="resultTitle">Победа</h2>
+                    <p class="text-secondary text-3xl font-medium" id="resultSub">Безупречная техника и скорость!</p>
+                </div>
+                <div class="bg-accent/5 border-2 border-accent/20 px-20 py-10 rounded-[48px] text-center shadow-2xl">
+                    <p class="text-accent font-black uppercase tracking-[0.4em] text-sm mb-4">Ваша награда</p>
+                    <p class="text-8xl font-black text-accent">+250 XP</p>
+                </div>
+                <div class="flex gap-8">
+                    <button onclick="location.reload()"
+                        class="bg-[#064e3b] text-white px-16 py-8 rounded-[32px] font-black text-2xl shadow-2xl hover:scale-105 transition-all border border-white/10">В
+                        новый бой</button>
+                    <a href="main.html"
+                        class="bg-white border-2 border-border px-16 py-8 rounded-[32px] font-black text-2xl shadow-lg hover:bg-bg-primary transition-all">В
+                        главное меню</a>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="overlayCountdown" class="overlay-countdown">3</div>
+
+    <script src="app.js"></script>
+    <script>
+        const words = [
+            { char: "永", pinyin: "yǒng", trans: "Вечность" },
+            { char: "你", pinyin: "nǐ", trans: "Ты" },
+            { char: "好", pinyin: "hǎo", trans: "Хорошо" },
+            { char: "福", pinyin: "fú", trans: "Счастье" },
+            { char: "爱", pinyin: "ài", trans: "Любовь" },
+            { char: "家", pinyin: "jiā", trans: "Семья" },
+            { char: "学", pinyin: "xué", trans: "Учиться" },
+            { char: "中", pinyin: "zhōng", trans: "Середина" },
+            { char: "国", pinyin: "guó", trans: "Страна" },
+            { char: "人", pinyin: "rén", trans: "Человек" },
+            { char: "火", pinyin: "huǒ", trans: "Огонь" },
+            { char: "水", pinyin: "shuǐ", trans: "Вода" },
+            { char: "山", pinyin: "shān", trans: "Гора" },
+            { char: "天", pinyin: "tiān", trans: "Небо" },
+            { char: "月", pinyin: "yuè", trans: "Луна" },
+            { char: "日", pinyin: "rì", trans: "Солнце" },
+            { char: "木", pinyin: "mù", trans: "Дерево" },
+            { char: "心", pinyin: "xīn", trans: "Сердце" },
+            { char: "门", pinyin: "mén", trans: "Дверь" },
+            { char: "书", pinyin: "shū", trans: "Книга" }
+        ];
+
+        // Background Characters
+        const bgChars = ["永", "福", "爱", "龙", "山", "水", "中", "人", "天", "好"];
+        const bgContainer = document.getElementById('bgChars');
+        for (let i = 0; i < 20; i++) {
+            const span = document.createElement('span');
+            span.className = 'f-char';
+            span.textContent = bgChars[Math.floor(Math.random() * bgChars.length)];
+            span.style.left = Math.random() * 100 + 'vw';
+            span.style.top = Math.random() * 100 + 'vh';
+            span.style.animationDelay = Math.random() * 15 + 's';
+            span.style.fontSize = Math.random() * 80 + 40 + 'px';
+            bgContainer.appendChild(span);
+        }
+
+        const opponents = [
+            { name: "ShadowMaster", avatar: "https://ui-avatars.com/api/?name=Shadow&background=78716C&color=fff" },
+            { name: "DragonSlayer", avatar: "https://ui-avatars.com/api/?name=Dragon&background=EF4444&color=fff" },
+            { name: "JadeWarrior", avatar: "https://ui-avatars.com/api/?name=Jade&background=10B981&color=fff" },
+            { name: "Phoenix_Fly", avatar: "https://ui-avatars.com/api/?name=Phoenix&background=F59E0B&color=fff" },
+            { name: "Lotus_Blade", avatar: "https://ui-avatars.com/api/?name=Lotus&background=EC4899&color=fff" },
+            { name: "StormBringer", avatar: "https://ui-avatars.com/api/?name=Storm&background=3B82F6&color=fff" },
+            { name: "Sensei_Z", avatar: "https://ui-avatars.com/api/?name=Sensei&background=8B5CF6&color=fff" }
+        ];
+
+        let currentOpponent = opponents[0];
+        let round = 0;
+        let p1Score = 0;
+        let p2Score = 0;
+        let canAnswer = false;
+
+        function startSearch() {
+            document.getElementById('searchBtn').classList.add('hidden');
+            document.getElementById('searchingMsg').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Соединение с мастерами...';
+
+            // Randomly pick an opponent
+            currentOpponent = opponents[Math.floor(Math.random() * opponents.length)];
+
+            setTimeout(() => {
+                document.getElementById('searchingMsg').innerHTML = `<i class="fas fa-check-circle"></i> Найден противник: ${currentOpponent.name}!`;
+                document.getElementById('searchingMsg').style.color = '#10B981';
+                setTimeout(startCountdown, 1500);
+            }, 3000);
+        }
+
+        function startCountdown() {
+            document.getElementById('lobby').classList.add('hidden');
+            const overlay = document.getElementById('overlayCountdown');
+            overlay.classList.add('active');
+            let count = 3;
+            overlay.textContent = count;
+            const timer = setInterval(() => {
+                count--;
+                if (count > 0) overlay.textContent = count;
+                else {
+                    clearInterval(timer);
+                    overlay.textContent = "В БОЙ!";
+                    setTimeout(() => { overlay.classList.remove('active'); initBattle(); }, 600);
+                }
+            }, 1000);
+        }
+
+        function initBattle() {
+            const userName = localStorage.getItem('userName') || 'Игрок';
+            const userAvatar = localStorage.getItem('userAvatar') || './img/man.png';
+            document.getElementById('p1Name').textContent = userName;
+            document.getElementById('p1Avatar').src = userAvatar;
+
+            // Set opponent info
+            document.getElementById('p2Name').textContent = currentOpponent.name;
+            document.getElementById('p2Avatar').src = currentOpponent.avatar;
+
+            document.getElementById('battle').classList.remove('hidden');
+            nextRound();
+            simulateOpponent();
+        }
+
+        function nextRound() {
+            if (round >= 10) { showResult(); return; }
+            round++;
+            canAnswer = true;
+            document.getElementById('roundCount').textContent = round;
+            const correctWord = words[Math.floor(Math.random() * words.length)];
+            document.getElementById('mainChar').textContent = correctWord.char;
+            document.getElementById('pinyinHint').textContent = correctWord.pinyin;
+            let opts = [correctWord.trans];
+            while (opts.length < 4) {
+                const rand = words[Math.floor(Math.random() * words.length)].trans;
+                if (!opts.includes(rand)) opts.push(rand);
+            }
+            opts = opts.sort(() => Math.random() - 0.5);
+            const container = document.getElementById('options');
+            container.innerHTML = '';
+            opts.forEach(o => {
+                const btn = document.createElement('div');
+                btn.className = 'duel-option';
+                btn.textContent = o;
+                btn.onclick = () => handleAnswer(o === correctWord.trans, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(correct, btn) {
+            if (!canAnswer) return;
+            canAnswer = false;
+            if (correct) {
+                btn.classList.add('correct');
+                p1Score++;
+                updateProgress();
+                createParticles(btn, '#166534');
+            } else {
+                btn.classList.add('wrong');
+                document.getElementById('mainChar').classList.add('shake');
+                setTimeout(() => document.getElementById('mainChar').classList.remove('shake'), 500);
+                createParticles(btn, '#EF4444');
+            }
+            setTimeout(nextRound, 800);
+        }
+
+        function updateProgress() {
+            document.getElementById('p1Score').textContent = `${p1Score * 100} XP`;
+            document.getElementById('p2Score').textContent = `${p2Score * 100} XP`;
+            document.getElementById('p1Progress').style.width = `${p1Score * 10}%`;
+            document.getElementById('p2Progress').style.width = `${p2Score * 10}%`;
+        }
+
+        function simulateOpponent() {
+            const interval = setInterval(() => {
+                if (round >= 10) { clearInterval(interval); return; }
+                if (Math.random() > 0.45) { p2Score++; updateProgress(); }
+            }, 2500);
+        }
+
+        function showResult() {
+            document.getElementById('battle').classList.add('hidden');
+            document.getElementById('result').classList.remove('hidden');
+            const title = document.getElementById('resultTitle');
+            const icon = document.getElementById('resultIcon');
+            if (p1Score > p2Score) {
+                title.textContent = 'Победа!';
+                icon.textContent = '👍';
+                if (window.addXP) window.addXP(250);
+                victoryExplosion();
+            } else if (p1Score < p2Score) {
+                title.textContent = 'Поражение';
+                title.style.color = '#EF4444';
+                icon.textContent = '👎';
+                if (window.addXP) window.addXP(50);
+            } else {
+                title.textContent = 'Ничья';
+                icon.textContent = '🤝';
+                if (window.addXP) window.addXP(100);
+            }
+        }
+
+        function createParticles(el, color) {
+            const rect = el.getBoundingClientRect();
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement('div');
+                p.style.position = 'fixed';
+                p.style.left = rect.left + rect.width / 2 + 'px';
+                p.style.top = rect.top + rect.height / 2 + 'px';
+                p.style.width = '10px';
+                p.style.height = '10px';
+                p.style.background = color;
+                p.style.borderRadius = '50%';
+                p.style.zIndex = '100';
+                p.style.pointerEvents = 'none';
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 60 + Math.random() * 120;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist;
+                document.body.appendChild(p);
+                p.animate([
+                    { transform: 'translate(0,0) scale(1)', opacity: 1 },
+                    { transform: `translate(${tx}px, ${ty}px) scale(0)`, opacity: 0 }
+                ], { duration: 700, easing: 'cubic-bezier(0.12, 0, 0.39, 0)' }).onfinish = () => p.remove();
+            }
+        }
+
+        function victoryExplosion() {
+            for (let i = 0; i < 120; i++) {
+                const p = document.createElement('div');
+                p.style.position = 'fixed';
+                p.style.left = '50%'; p.style.top = '50%';
+                p.style.width = Math.random() * 12 + 6 + 'px'; p.style.height = p.style.width;
+                p.style.background = `hsl(${Math.random() * 360}, 100%, 65%)`;
+                p.style.borderRadius = '50%'; p.style.zIndex = '200';
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 250 + Math.random() * 1200;
+                const tx = Math.cos(angle) * dist; const ty = Math.sin(angle) * dist;
+                document.body.appendChild(p);
+                p.animate([
+                    { transform: 'translate(0,0) scale(1)', opacity: 1 },
+                    { transform: `translate(${tx}px, ${ty}px) scale(0)`, opacity: 0 }
+                ], { duration: 1800 + Math.random() * 1200, easing: 'cubic-bezier(0.12, 0, 0.39, 0)' }).onfinish = () => p.remove();
+            }
+        }
+    </script>
+</body>
+
+</html>

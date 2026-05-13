@@ -92,13 +92,16 @@
         <aside class="w-80 glass border-r border-border flex flex-col z-50">
             <div class="p-8">
                 <a href="main.html" class="logo-container">
-                    <img src="img/icon.png" alt="HanWay" class="h-14 w-auto object-contain">
+                    <img src="img/icon.png" alt="HanWay" class="h-20 w-auto object-contain">
                 </a>
             </div>
 
             <nav class="flex-1 px-4 space-y-2">
                 <a href="main.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
                     <i class="fas fa-home w-6"></i> Главная
+                </a>
+                <a href="duel.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-bolt-lightning w-6"></i> Дуэль
                 </a>
                 <a href="library.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
                     <i class="fas fa-book w-6"></i> Библиотека
@@ -116,12 +119,22 @@
 
             <div class="p-6">
                 <div class="bg-accent/10 p-6 rounded-[32px] border border-accent/20">
-                    <p class="text-accent text-[10px] font-bold uppercase tracking-widest mb-4">ВАШ СТАТУС: ULTRA</p>
-                    <button onclick="window.addXP(100)" class="w-full py-3 bg-accent text-white rounded-2xl font-bold text-xs hover:scale-105 transition-all">ТЕСТ XP (+100)</button>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-accent text-[10px] font-bold uppercase tracking-widest">ВАШ УРОВЕНЬ</span>
+                        <span id="sideLevel" class="text-accent font-black">Lvl 1</span>
+                    </div>
+                    <div class="w-full bg-white/40 h-2 rounded-full overflow-hidden mb-2">
+                        <div id="sideXPBar" class="bg-accent h-full transition-all duration-1000" style="width: 20%"></div>
+                    </div>
+                    <p class="text-[10px] font-bold text-secondary text-right uppercase tracking-widest" id="sideXPText">120 / 1000 XP</p>
                 </div>
             </div>
 
-            <div class="p-6 border-t border-border">
+            <div class="p-6 border-t border-border mt-auto">
+                <div class="px-4 py-3 bg-accent/5 rounded-2xl mb-4 border border-accent/10">
+                    <p class="text-[10px] font-black text-accent uppercase tracking-widest mb-1">HanWay</p>
+                    <p class="text-xs font-bold text-secondary">Наше мастерство — ваш успех</p>
+                </div>
                 <button id="logoutBtn" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold w-full text-left">
                     <i class="fas fa-sign-out-alt w-6"></i> Выйти
                 </button>
@@ -274,12 +287,12 @@
                         <p class="text-sm text-secondary font-medium">Терминология для переговоров и ведения бизнеса в Китае.</p>
                         <div class="pt-4"><span class="text-secondary font-bold text-xs uppercase">Начать курс</span></div>
                     </div>
-                    <div class="p-8 bg-accent/10 border border-accent/20 rounded-[40px] space-y-6">
-                        <div class="w-16 h-16 bg-white rounded-3xl flex items-center justify-center text-3xl shadow-sm">🚀</div>
-                        <h4 class="text-xl font-bold">Интенсив 30 дней</h4>
-                        <p class="text-sm text-secondary font-medium">Максимальное погружение для тех, кто едет в Китай завтра.</p>
-                        <div class="pt-4"><span class="text-secondary font-bold text-xs uppercase">Заблокировано</span></div>
-                    </div>
+                    <a href="duel.html" class="p-8 bg-blue-500/10 border border-blue-500/20 rounded-[40px] space-y-6 hover:scale-[1.02] transition-all">
+                        <div class="w-16 h-16 bg-white rounded-3xl flex items-center justify-center text-3xl shadow-sm">⚔️</div>
+                        <h4 class="text-xl font-bold">Битва Иероглифов</h4>
+                        <p class="text-sm text-secondary font-medium">Соревнуйтесь с другими мастерами и зарабатывайте XP.</p>
+                        <div class="pt-4"><span class="text-blue-500 font-bold text-xs uppercase">Играть сейчас</span></div>
+                    </a>
                 </div>
             </div>
         </main>

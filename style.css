@@ -178,7 +178,7 @@ body {
 .logo-container {
     display: flex;
     align-items: center;
-    height: 40px;
+    height: 80px;
     color: var(--text-primary);
 }
 .logo-container svg {
