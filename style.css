@@ -1,0 +1,190 @@
+:root {
+    /* Light Theme Tokens */
+    --bg-primary: #F9F5EB;
+    --bg-secondary: #ffffff;
+    --text-primary: #2C2118;
+    --text-secondary: #78716C;
+    --accent: #166534;
+    --accent-glow: rgba(22, 101, 52, 0.15);
+    --border: rgba(120, 113, 108, 0.2);
+    --glass: rgba(255, 255, 255, 0.8);
+    --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+    --glow: 0 0 15px var(--accent-glow);
+}
+
+[data-theme="dark"] {
+    /* Dark Theme Tokens */
+    --bg-primary: #0F0F0F;
+    --bg-secondary: #1A1A1A;
+    --text-primary: #F5F5F5;
+    --text-secondary: #A0A0A0;
+    --accent: #4ADE80;
+    --accent-glow: rgba(74, 222, 128, 0.15);
+    --border: rgba(255, 255, 255, 0.1);
+    --glass: rgba(26, 26, 26, 0.8);
+    --shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
+    --card-bg: #1A1A1A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: var(--transition);
+    overflow-x: hidden;
+}
+
+/* Glassmorphism */
+.glass {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+.hover-scale {
+    transition: var(--transition);
+}
+
+.hover-scale:hover {
+    transform: scale(1.02);
+}
+
+/* Sidebar & Layout */
+.sidebar-link {
+    transition: var(--transition);
+    color: var(--text-secondary);
+}
+
+.sidebar-link:hover, .sidebar-link.active {
+    background-color: var(--accent-glow);
+    color: var(--accent);
+}
+
+/* Buttons */
+.btn-premium {
+    background: var(--accent);
+    color: #ffffff;
+    padding: 16px 32px;
+    border-radius: 20px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition);
+    border: 1px solid transparent;
+    cursor: pointer;
+    box-shadow: 0 10px 20px -10px var(--accent-glow);
+}
+
+.btn-premium:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px -5px var(--accent-glow);
+    border-color: rgba(255,255,255,0.2);
+}
+
+.btn-premium:active {
+    transform: translateY(0);
+}
+
+/* Skeleton Loading Animation */
+@keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--border) 50%, var(--bg-secondary) 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite linear;
+}
+
+/* Card Glow Effect */
+.card-glow {
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.card-glow:hover {
+    box-shadow: var(--glow);
+    border-color: var(--accent);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 64px;
+    height: 64px;
+    border-radius: 24px;
+    background: var(--bg-secondary);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    font-size: 24px;
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg) scale(1.1);
+    box-shadow: var(--glow);
+    border-color: var(--accent);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Logo Styling */
+.logo-container {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    color: var(--text-primary);
+}
+.logo-container svg {
+    height: 100%;
+    width: auto;
+}
+.logo-container .way-text {
+    fill: var(--accent);
+}

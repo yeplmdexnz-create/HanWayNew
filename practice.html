@@ -3,746 +3,327 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HanWay — Иероглиф: Вечность</title>
+    <title>HanWay — Практика письма</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 
     <style>
-        body {
-            font-family: 'Inter', system-ui, sans-serif;
-        }
-
         .character-bg {
-            font-size: 320px;
+            font-size: clamp(200px, 40vw, 320px);
             line-height: 1;
-            opacity: 0.08;
+            opacity: 0.1;
             user-select: none;
             pointer-events: none;
+            color: var(--text-primary);
+            transition: var(--transition);
         }
 
         canvas {
             touch-action: none;
             cursor: crosshair;
         }
+
+        .canvas-container {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 48px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .canvas-container:hover {
+            border-color: var(--accent);
+        }
+
+        .char-tab {
+            padding: 12px 24px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .char-tab.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: var(--glow);
+        }
+
+        /* High contrast button fix */
+        .btn-done {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .btn-done:hover {
+            box-shadow: 0 15px 30px -5px rgba(16, 185, 129, 0.6);
+            transform: scale(1.02);
+        }
     </style>
 </head>
-<body class="bg-zinc-950 text-white">
+<body class="h-screen overflow-hidden">
 
-    <div class="flex h-screen overflow-hidden">
+    <div class="flex h-full">
 
         <!-- SIDEBAR -->
-        <div class="w-72 bg-black border-r border-zinc-800 flex flex-col">
-            <div class="p-6 flex items-center gap-3 border-b border-zinc-800">
-                <img src="img/hanway-logo.png" alt="HanWay Logo" class="w-9 h-9 object-contain">
-                <span class="text-3xl font-bold tracking-tighter">HanWay</span>
-            </div>
-
-            <div class="flex-1 p-4 space-y-1 overflow-y-auto">
-                <a href="main.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
-                    <i class="fas fa-home w-5"></i><span>Главная</span>
-                </a>
-                <a href="library.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
-                    <i class="fas fa-book w-5"></i><span>Обучение</span>
-                </a>
-                <a href="practice.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-red-600/10 text-red-500 font-medium">
-                    <i class="fas fa-pen-nib w-5"></i><span>Практика</span>
-                </a>
-                <a href="money.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
-                    <i class="fas fa-dollar-sign w-5"></i><span>Тарифы</span>
-                </a>
-                <a href="profile.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
-                    <i class="fas fa-user w-5"></i><span>Профиль</span>
+        <aside class="w-80 glass border-r border-border flex flex-col z-50">
+            <div class="p-8">
+                <a href="main.html" class="logo-container">
+                    <img src="img/icon.png" alt="HanWay" class="h-14 w-auto object-contain">
                 </a>
             </div>
 
-            <div class="mx-4 mb-6 bg-gradient-to-br from-purple-900/30 to-zinc-900 border border-purple-500/30 rounded-3xl p-5">
-                <p class="text-purple-400 text-sm font-semibold">PREMIUM</p>
-                <p class="text-sm mt-1">Открой полный доступ к HSK 6</p>
-                <button class="mt-4 w-full bg-purple-600 hover:bg-purple-700 py-3 rounded-2xl text-sm font-medium transition-colors">
-                    Улучшить
+            <nav class="flex-1 px-4 space-y-2">
+                <a href="main.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-home w-6"></i> Главная
+                </a>
+                <a href="library.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-book w-6"></i> Библиотека
+                </a>
+                <a href="practice.html" class="sidebar-link active flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-pen-nib w-6"></i> Практика
+                </a>
+                <a href="money.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-dollar-sign w-6"></i> Тарифы
+                </a>
+                <a href="profile.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-user w-6"></i> Профиль
+                </a>
+            </nav>
+
+            <div class="p-6">
+                <div class="bg-accent/10 p-6 rounded-[32px] border border-accent/20">
+                    <p class="text-accent text-[10px] font-bold uppercase tracking-widest mb-2">ВАША ЦЕЛЬ: HSK 4</p>
+                    <div class="w-full bg-white/40 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-accent h-full" style="width: 45%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-border">
+                <button id="logoutBtn" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold w-full text-left">
+                    <i class="fas fa-sign-out-alt w-6"></i> Выйти
                 </button>
             </div>
-
-            <div class="p-4 border-t border-zinc-800 mt-auto">
-                <button class="flex items-center gap-3 text-red-500 hover:text-red-400 w-full py-3 px-4 rounded-2xl hover:bg-zinc-900 transition-colors">
-                    <i class="fas fa-sign-out-alt"></i><span>Выйти</span>
-                </button>
-            </div>
-        </div>
+        </aside>
 
         <!-- MAIN CONTENT -->
-        <div class="flex-1 p-6 lg:p-10 overflow-auto">
-            <div class="max-w-6xl mx-auto">
+        <main class="flex-1 overflow-auto bg-primary relative p-8 lg:p-12">
+            <div class="max-w-6xl mx-auto h-full flex flex-col">
                 
-                <!-- Exercise 1 -->
-                <div class="exercise-content" data-exercise="0">
-                    <!-- Top Info -->
-                    <div class="flex flex-col md:flex-row justify-between items-start gap-6 mb-10">
-                        <div>
-                            <span class="bg-red-600 px-4 py-1.5 rounded-full text-sm font-medium">HSK 1</span>
-                            <h1 class="text-4xl lg:text-5xl font-bold mt-4">永 — Вечность</h1>
-                            <p class="text-zinc-400 text-xl mt-1">yǒng • навсегда, вечный, постоянный</p>
+                <header class="mb-10 space-y-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                        <div class="space-y-2">
+                            <h1 class="text-5xl font-black tracking-tighter" id="charTitle">永 — Вечность</h1>
+                            <p class="text-secondary text-xl font-bold" id="charSubtitle">yǒng • всегда, постоянный</p>
                         </div>
-                        
-                        <div class="text-right">
-                            <p class="uppercase text-xs tracking-widest text-yellow-400 mb-1">Пройдено штрихов</p>
-                            <p class="text-5xl font-bold text-yellow-400">3 / 8</p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                        
-                        <!-- Canvas Area -->
-                        <div class="lg:col-span-7">
-                            <div class="relative bg-zinc-900 border-2 border-yellow-500/30 rounded-3xl aspect-square flex items-center justify-center overflow-hidden">
-                                
-                                <!-- Большой фоновый иероглиф -->
-                                <div class="character-bg absolute inset-0 flex items-center justify-center text-white">
-                                    永
-                                </div>
-                                
-                                <canvas id="drawingCanvas" class="relative z-10 w-full h-full"></canvas>
-                                
-                                <!-- Grid hint -->
-                                <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 pointer-events-none opacity-30">
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                </div>
-
-                                <div class="absolute top-6 right-6 bg-yellow-400 text-black w-12 h-12 flex items-center justify-center rounded-2xl text-3xl shadow-2xl">
-                                    ★
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right Panel -->
-                        <div class="lg:col-span-5 space-y-6">
-                            
-                            <!-- Значение -->
-                            <div class="bg-zinc-900 rounded-3xl p-7">
-                                <div class="flex items-center gap-3 mb-4">
-                                    <i class="fas fa-info-circle text-yellow-400"></i>
-                                    <h3 class="font-semibold text-lg">Значение</h3>
-                                </div>
-                                <p class="text-zinc-300 leading-relaxed">
-                                    Этот иероглиф — классический пример для обучения каллиграфии. Содержит почти все основные типы штрихов китайского письма.
-                                </p>
-                            </div>
-
-                            <!-- Tools -->
-                            <div class="bg-zinc-900 rounded-3xl p-7">
-                                <div class="flex items-center gap-3 mb-5">
-                                    <i class="fas fa-sliders-h text-yellow-400"></i>
-                                    <h3 class="font-semibold text-lg">Настройки кисти</h3>
-                                </div>
-                                
-                                <div class="mb-6">
-                                    <div class="flex justify-between text-sm mb-3">
-                                        <span>Толщина</span>
-                                        <span id="brushSizeValue" class="font-medium text-yellow-400">12 px</span>
-                                    </div>
-                                    <input type="range" id="brushSlider" min="4" max="35" value="12" 
-                                           class="w-full accent-yellow-400">
-                                </div>
-
-                                <div>
-                                    <p class="text-sm mb-3">Цвет</p>
-                                    <div class="grid grid-cols-6 gap-2 mb-4">
-                                        <button data-color="#ffffff" class="color-btn0 w-8 h-8 rounded-lg bg-white border-2 border-gray-300 ring-2 ring-offset-2 ring-offset-zinc-900 ring-white"></button>
-                                        <button data-color="#facc15" class="color-btn0 w-8 h-8 rounded-lg bg-yellow-400 border border-yellow-500"></button>
-                                        <button data-color="#ef4444" class="color-btn0 w-8 h-8 rounded-lg bg-red-500 border border-red-600"></button>
-                                        <button data-color="#3b82f6" class="color-btn0 w-8 h-8 rounded-lg bg-blue-500 border border-blue-600"></button>
-                                        <button data-color="#10b981" class="color-btn0 w-8 h-8 rounded-lg bg-green-500 border border-green-600"></button>
-                                        <button data-color="#8b5cf6" class="color-btn0 w-8 h-8 rounded-lg bg-purple-500 border border-purple-600"></button>
-                                        <button data-color="#f97316" class="color-btn0 w-8 h-8 rounded-lg bg-orange-500 border border-orange-600"></button>
-                                        <button data-color="#ec4899" class="color-btn0 w-8 h-8 rounded-lg bg-pink-500 border border-pink-600"></button>
-                                        <button data-color="#06b6d4" class="color-btn0 w-8 h-8 rounded-lg bg-cyan-500 border border-cyan-600"></button>
-                                        <button data-color="#22c55e" class="color-btn0 w-8 h-8 rounded-lg bg-lime-500 border border-lime-600"></button>
-                                        <button data-color="#a16207" class="color-btn0 w-8 h-8 rounded-lg bg-amber-700 border border-amber-800"></button>
-                                        <button data-color="#6b7280" class="color-btn0 w-8 h-8 rounded-lg bg-gray-500 border border-gray-600"></button>
-                                    </div>
-                                    <label for="customColor0" class="text-xs text-gray-400">Или выбери свой цвет:</label>
-                                    <input type="color" id="customColor0" class="custom-color-picker w-full h-10 rounded-lg cursor-pointer mt-2" value="#ffffff">
-                                </div>
-                            </div>
-                            
-                            <!-- Action Buttons -->
-                            <div class="grid grid-cols-2 gap-4">
-                                <button id="clearBtn" class="h-14 bg-zinc-800 hover:bg-zinc-700 transition-colors font-medium rounded-2xl flex items-center justify-center gap-3">
-                                    <i class="fas fa-trash"></i>
-                                    <span>Очистить</span>
-                                </button>
-                                
-                               
+                        <div class="flex gap-4">
+                            <div class="bg-secondary border border-border p-5 rounded-3xl text-center min-w-[120px]">
+                                <p class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Стрик</p>
+                                <p class="text-3xl font-black">🔥 14</p>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Exercise 2 -->
-                <div class="exercise-content hidden" data-exercise="1">
-                    <!-- Top Info -->
-                    <div class="flex flex-col md:flex-row justify-between items-start gap-6 mb-10">
-                        <div>
-                            <span class="bg-red-600 px-4 py-1.5 rounded-full text-sm font-medium">HSK 1</span>
-                            <h1 class="text-4xl lg:text-5xl font-bold mt-4">你 — Ты/Вы</h1>
-                            <p class="text-zinc-400 text-xl mt-1">nǐ • ты, вы (вежливо)</p>
-                        </div>
-                        
-                        <div class="text-right">
-                            <p class="uppercase text-xs tracking-widest text-yellow-400 mb-1">Пройдено штрихов</p>
-                            <p class="text-5xl font-bold text-yellow-400">2 / 7</p>
+                    <!-- Character Selector -->
+                    <div class="flex gap-4 overflow-x-auto pb-2 no-scrollbar" id="charTabs">
+                        <!-- Tabs injected by JS -->
+                    </div>
+                </header>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Canvas Area -->
+                    <div class="lg:col-span-7">
+                        <div class="canvas-container card-glow aspect-square flex items-center justify-center overflow-hidden">
+                            <div class="character-bg absolute inset-0 flex items-center justify-center" id="charDisplay">永</div>
+                            <canvas id="practiceCanvas" class="relative z-10 w-full h-full"></canvas>
+                            <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 pointer-events-none opacity-5">
+                                <div class="border-r border-b border-dashed border-primary-text"></div>
+                                <div class="border-b border-dashed border-primary-text"></div>
+                                <div class="border-r border-dashed border-primary-text"></div>
+                                <div></div>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                        
-                        <!-- Canvas Area -->
-                        <div class="lg:col-span-7">
-                            <div class="relative bg-zinc-900 border-2 border-yellow-500/30 rounded-3xl aspect-square flex items-center justify-center overflow-hidden">
-                                
-                                <!-- Большой фоновый иероглиф -->
-                                <div class="character-bg absolute inset-0 flex items-center justify-center text-white">
-                                    你
+                    <!-- Sidebar Controls -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="glass border-border p-8 rounded-[40px] space-y-8">
+                            <div>
+                                <h3 class="font-bold text-xl mb-6 flex items-center gap-3">
+                                    <i class="fas fa-magic text-accent"></i> Настройка кисти
+                                </h3>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <button class="brush-size-btn char-tab" data-size="8">Тонкая</button>
+                                    <button class="brush-size-btn char-tab active" data-size="16">Средняя</button>
+                                    <button class="brush-size-btn char-tab" data-size="24">Широкая</button>
+                                    <button class="brush-size-btn char-tab" data-size="36">Тушь</button>
                                 </div>
-                                
-                                <canvas id="drawingCanvas2" class="relative z-10 w-full h-full"></canvas>
-                                
-                                <!-- Grid hint -->
-                                <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 pointer-events-none opacity-30">
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                </div>
+                            </div>
 
-                                <div class="absolute top-6 right-6 bg-yellow-400 text-black w-12 h-12 flex items-center justify-center rounded-2xl text-3xl shadow-2xl">
-                                    ★
+                            <div>
+                                <p class="text-[10px] font-bold uppercase tracking-widest mb-4">Цвет</p>
+                                <div class="flex gap-4">
+                                    <button class="color-btn w-12 h-12 rounded-2xl bg-[#166534] border-2 border-accent" data-color="#166534"></button>
+                                    <button class="color-btn w-12 h-12 rounded-2xl bg-[#EF4444]" data-color="#EF4444"></button>
+                                    <button class="color-btn w-12 h-12 rounded-2xl bg-[#3B82F6]" data-color="#3B82F6"></button>
+                                    <input type="color" id="customColor" class="w-12 h-12 rounded-2xl cursor-pointer bg-transparent border-none">
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Right Panel -->
-                        <div class="lg:col-span-5 space-y-6">
-                            
-                            <!-- Значение -->
-                            <div class="bg-zinc-900 rounded-3xl p-7">
-                                <div class="flex items-center gap-3 mb-4">
-                                    <i class="fas fa-info-circle text-yellow-400"></i>
-                                    <h3 class="font-semibold text-lg">Значение</h3>
-                                </div>
-                                <p class="text-zinc-300 leading-relaxed">
-                                    Личное местоимение второго лица. Один из самых часто используемых иероглифов в китайском языке. Имеет 7 штрихов.
-                                </p>
-                            </div>
-
-                            <!-- Tools -->
-                            <div class="bg-zinc-900 rounded-3xl p-7">
-                                <div class="flex items-center gap-3 mb-5">
-                                    <i class="fas fa-sliders-h text-yellow-400"></i>
-                                    <h3 class="font-semibold text-lg">Настройки кисти</h3>
-                                </div>
-                                
-                                <div class="mb-6">
-                                    <div class="flex justify-between text-sm mb-3">
-                                        <span>Толщина</span>
-                                        <span id="brushSizeValue2" class="font-medium text-yellow-400">12 px</span>
-                                    </div>
-                                    <input type="range" id="brushSlider2" min="4" max="35" value="12" 
-                                           class="w-full accent-yellow-400">
-                                </div>
-
-                                <div>
-                                    <p class="text-sm mb-3">Цвет</p>
-                                    <div class="grid grid-cols-6 gap-2 mb-4">
-                                        <button data-color="#ffffff" class="color-btn1 w-8 h-8 rounded-lg bg-white border-2 border-gray-300 ring-2 ring-offset-2 ring-offset-zinc-900 ring-white"></button>
-                                        <button data-color="#facc15" class="color-btn1 w-8 h-8 rounded-lg bg-yellow-400 border border-yellow-500"></button>
-                                        <button data-color="#ef4444" class="color-btn1 w-8 h-8 rounded-lg bg-red-500 border border-red-600"></button>
-                                        <button data-color="#3b82f6" class="color-btn1 w-8 h-8 rounded-lg bg-blue-500 border border-blue-600"></button>
-                                        <button data-color="#10b981" class="color-btn1 w-8 h-8 rounded-lg bg-green-500 border border-green-600"></button>
-                                        <button data-color="#8b5cf6" class="color-btn1 w-8 h-8 rounded-lg bg-purple-500 border border-purple-600"></button>
-                                        <button data-color="#f97316" class="color-btn1 w-8 h-8 rounded-lg bg-orange-500 border border-orange-600"></button>
-                                        <button data-color="#ec4899" class="color-btn1 w-8 h-8 rounded-lg bg-pink-500 border border-pink-600"></button>
-                                        <button data-color="#06b6d4" class="color-btn1 w-8 h-8 rounded-lg bg-cyan-500 border border-cyan-600"></button>
-                                        <button data-color="#22c55e" class="color-btn1 w-8 h-8 rounded-lg bg-lime-500 border border-lime-600"></button>
-                                        <button data-color="#a16207" class="color-btn1 w-8 h-8 rounded-lg bg-amber-700 border border-amber-800"></button>
-                                        <button data-color="#6b7280" class="color-btn1 w-8 h-8 rounded-lg bg-gray-500 border border-gray-600"></button>
-                                    </div>
-                                    <label for="customColor1" class="text-xs text-gray-400">Или выбери свой цвет:</label>
-                                    <input type="color" id="customColor1" class="custom-color-picker w-full h-10 rounded-lg cursor-pointer mt-2" value="#ffffff">
-                                </div>
-                            </div>
-
-                            <!-- Action Buttons -->
-                            <div class="grid grid-cols-2 gap-4">
-                                <button id="clearBtn2" class="h-14 bg-zinc-800 hover:bg-zinc-700 transition-colors font-medium rounded-2xl flex items-center justify-center gap-3">
-                                    <i class="fas fa-trash"></i>
-                                    <span>Очистить</span>
-                                </button>
-                                
-                               
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Exercise 3 -->
-                <div class="exercise-content hidden" data-exercise="2">
-                    <!-- Top Info -->
-                    <div class="flex flex-col md:flex-row justify-between items-start gap-6 mb-10">
-                        <div>
-                            <span class="bg-red-600 px-4 py-1.5 rounded-full text-sm font-medium">HSK 2</span>
-                            <h1 class="text-4xl lg:text-5xl font-bold mt-4">好 — Хороший</h1>
-                            <p class="text-zinc-400 text-xl mt-1">hǎo • хороший, благополучный</p>
-                        </div>
-                        
-                        <div class="text-right">
-                            <p class="uppercase text-xs tracking-widest text-yellow-400 mb-1">Пройдено штрихов</p>
-                            <p class="text-5xl font-bold text-yellow-400">4 / 6</p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                        
-                        <!-- Canvas Area -->
-                        <div class="lg:col-span-7">
-                            <div class="relative bg-zinc-900 border-2 border-yellow-500/30 rounded-3xl aspect-square flex items-center justify-center overflow-hidden">
-                                
-                                <!-- Большой фоновый иероглиф -->
-                                <div class="character-bg absolute inset-0 flex items-center justify-center text-white">
-                                    好
-                                </div>
-                                
-                                <canvas id="drawingCanvas3" class="relative z-10 w-full h-full"></canvas>
-                                
-                                <!-- Grid hint -->
-                                <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 pointer-events-none opacity-30">
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                </div>
-
-                                <div class="absolute top-6 right-6 bg-yellow-400 text-black w-12 h-12 flex items-center justify-center rounded-2xl text-3xl shadow-2xl">
-                                    ★
-                                </div>
-                            </div>
+                        <div class="grid grid-cols-2 gap-6">
+                            <button id="clearBtn" class="h-20 glass border-border rounded-[32px] font-bold text-xs uppercase tracking-widest hover:bg-red-50 hover:text-red-500 transition-all">
+                                <i class="fas fa-trash-alt mr-2"></i> Очистить
+                            </button>
+                            <button onclick="handleComplete()" class="btn-done h-20 rounded-[32px] font-black text-sm uppercase tracking-widest transition-all">
+                                Готово <i class="fas fa-check-circle ml-2"></i>
+                            </button>
                         </div>
 
-                        <!-- Right Panel -->
-                        <div class="lg:col-span-5 space-y-6">
-                            
-                            <!-- Значение -->
-                            <div class="bg-zinc-900 rounded-3xl p-7">
-                                <div class="flex items-center gap-3 mb-4">
-                                    <i class="fas fa-info-circle text-yellow-400"></i>
-                                    <h3 class="font-semibold text-lg">Значение</h3>
-                                </div>
-                                <p class="text-zinc-300 leading-relaxed">
-                                    Прилагательное, означающее "хороший", "прекрасный". Используется для выражения положительной оценки. Это один из самых распространенных иероглифов.
-                                </p>
-                            </div>
-
-                            <!-- Tools -->
-                            <div class="bg-zinc-900 rounded-3xl p-7">
-                                <div class="flex items-center gap-3 mb-5">
-                                    <i class="fas fa-sliders-h text-yellow-400"></i>
-                                    <h3 class="font-semibold text-lg">Настройки кисти</h3>
-                                </div>
-                                
-                                <div class="mb-6">
-                                    <div class="flex justify-between text-sm mb-3">
-                                        <span>Толщина</span>
-                                        <span id="brushSizeValue3" class="font-medium text-yellow-400">12 px</span>
-                                    </div>
-                                    <input type="range" id="brushSlider3" min="4" max="35" value="12" 
-                                           class="w-full accent-yellow-400">
-                                </div>
-
-                                <div>
-                                    <p class="text-sm mb-3">Цвет</p>
-                                    <div class="grid grid-cols-6 gap-2 mb-4">
-                                        <button data-color="#ffffff" class="color-btn2 w-8 h-8 rounded-lg bg-white border-2 border-gray-300 ring-2 ring-offset-2 ring-offset-zinc-900 ring-white"></button>
-                                        <button data-color="#facc15" class="color-btn2 w-8 h-8 rounded-lg bg-yellow-400 border border-yellow-500"></button>
-                                        <button data-color="#ef4444" class="color-btn2 w-8 h-8 rounded-lg bg-red-500 border border-red-600"></button>
-                                        <button data-color="#3b82f6" class="color-btn2 w-8 h-8 rounded-lg bg-blue-500 border border-blue-600"></button>
-                                        <button data-color="#10b981" class="color-btn2 w-8 h-8 rounded-lg bg-green-500 border border-green-600"></button>
-                                        <button data-color="#8b5cf6" class="color-btn2 w-8 h-8 rounded-lg bg-purple-500 border border-purple-600"></button>
-                                        <button data-color="#f97316" class="color-btn2 w-8 h-8 rounded-lg bg-orange-500 border border-orange-600"></button>
-                                        <button data-color="#ec4899" class="color-btn2 w-8 h-8 rounded-lg bg-pink-500 border border-pink-600"></button>
-                                        <button data-color="#06b6d4" class="color-btn2 w-8 h-8 rounded-lg bg-cyan-500 border border-cyan-600"></button>
-                                        <button data-color="#22c55e" class="color-btn2 w-8 h-8 rounded-lg bg-lime-500 border border-lime-600"></button>
-                                        <button data-color="#a16207" class="color-btn2 w-8 h-8 rounded-lg bg-amber-700 border border-amber-800"></button>
-                                        <button data-color="#6b7280" class="color-btn2 w-8 h-8 rounded-lg bg-gray-500 border border-gray-600"></button>
-                                    </div>
-                                    <label for="customColor2" class="text-xs text-gray-400">Или выбери свой цвет:</label>
-                                    <input type="color" id="customColor2" class="custom-color-picker w-full h-10 rounded-lg cursor-pointer mt-2" value="#ffffff">
-                                </div>
-                            </div>
-
-                            <!-- Action Buttons -->
-                            <div class="grid grid-cols-2 gap-4">
-                                <button id="clearBtn3" class="h-14 bg-zinc-800 hover:bg-zinc-700 transition-colors font-medium rounded-2xl flex items-center justify-center gap-3">
-                                    <i class="fas fa-trash"></i>
-                                    <span>Очистить</span>
-                                </button>
-                                
-                               
-                                </button>
-                            </div>
+                        <div class="p-8 bg-accent/5 border border-accent/10 rounded-[40px]">
+                            <p class="text-xs text-secondary font-medium leading-relaxed">
+                                <i class="fas fa-info-circle text-accent mr-2"></i> Программа автоматически сравнивает ваш почерк с оригиналом. Постарайтесь соблюдать пропорции.
+                            </p>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Exercise 4 -->
-                <div class="exercise-content hidden" data-exercise="3">
-                    <!-- Top Info -->
-                    <div class="flex flex-col md:flex-row justify-between items-start gap-6 mb-10">
-                        <div>
-                            <span class="bg-red-600 px-4 py-1.5 rounded-full text-sm font-medium">HSK 2</span>
-                            <h1 class="text-4xl lg:text-5xl font-bold mt-4">大 — Большой</h1>
-                            <p class="text-zinc-400 text-xl mt-1">dà • большой, великий</p>
-                        </div>
-                        
-                        <div class="text-right">
-                            <p class="uppercase text-xs tracking-widest text-yellow-400 mb-1">Пройдено штрихов</p>
-                            <p class="text-5xl font-bold text-yellow-400">2 / 3</p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                        
-                        <!-- Canvas Area -->
-                        <div class="lg:col-span-7">
-                            <div class="relative bg-zinc-900 border-2 border-yellow-500/30 rounded-3xl aspect-square flex items-center justify-center overflow-hidden">
-                                
-                                <!-- Большой фоновый иероглиф -->
-                                <div class="character-bg absolute inset-0 flex items-center justify-center text-white">
-                                    大
-                                </div>
-                                
-                                <canvas id="drawingCanvas4" class="relative z-10 w-full h-full"></canvas>
-                                
-                                <!-- Grid hint -->
-                                <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 pointer-events-none opacity-30">
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                    <div class="border border-dashed border-yellow-400/30"></div>
-                                </div>
-
-                                <div class="absolute top-6 right-6 bg-yellow-400 text-black w-12 h-12 flex items-center justify-center rounded-2xl text-3xl shadow-2xl">
-                                    ★
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right Panel -->
-                        <div class="lg:col-span-5 space-y-6">
-                            
-                            <!-- Значение -->
-                            <div class="bg-zinc-900 rounded-3xl p-7">
-                                <div class="flex items-center gap-3 mb-4">
-                                    <i class="fas fa-info-circle text-yellow-400"></i>
-                                    <h3 class="font-semibold text-lg">Значение</h3>
-                                </div>
-                                <p class="text-zinc-300 leading-relaxed">
-                                    Один из самых простых иероглифов для написания. Обозначает "большой" или "великий". Состоит всего из 3 штрихов, что делает его идеальным для начинающих.
-                                </p>
-                            </div>
-
-                            <!-- Tools -->
-                            <div class="bg-zinc-900 rounded-3xl p-7">
-                                <div class="flex items-center gap-3 mb-5">
-                                    <i class="fas fa-sliders-h text-yellow-400"></i>
-                                    <h3 class="font-semibold text-lg">Настройки кисти</h3>
-                                </div>
-                                
-                                <div class="mb-6">
-                                    <div class="flex justify-between text-sm mb-3">
-                                        <span>Толщина</span>
-                                        <span id="brushSizeValue4" class="font-medium text-yellow-400">12 px</span>
-                                    </div>
-                                    <input type="range" id="brushSlider4" min="4" max="35" value="12" 
-                                           class="w-full accent-yellow-400">
-                                </div>
-
-                                <div>
-                                    <p class="text-sm mb-3">Цвет</p>
-                                    <div class="grid grid-cols-6 gap-2 mb-4">
-                                        <button data-color="#ffffff" class="color-btn3 w-8 h-8 rounded-lg bg-white border-2 border-gray-300 ring-2 ring-offset-2 ring-offset-zinc-900 ring-white"></button>
-                                        <button data-color="#facc15" class="color-btn3 w-8 h-8 rounded-lg bg-yellow-400 border border-yellow-500"></button>
-                                        <button data-color="#ef4444" class="color-btn3 w-8 h-8 rounded-lg bg-red-500 border border-red-600"></button>
-                                        <button data-color="#3b82f6" class="color-btn3 w-8 h-8 rounded-lg bg-blue-500 border border-blue-600"></button>
-                                        <button data-color="#10b981" class="color-btn3 w-8 h-8 rounded-lg bg-green-500 border border-green-600"></button>
-                                        <button data-color="#8b5cf6" class="color-btn3 w-8 h-8 rounded-lg bg-purple-500 border border-purple-600"></button>
-                                        <button data-color="#f97316" class="color-btn3 w-8 h-8 rounded-lg bg-orange-500 border border-orange-600"></button>
-                                        <button data-color="#ec4899" class="color-btn3 w-8 h-8 rounded-lg bg-pink-500 border border-pink-600"></button>
-                                        <button data-color="#06b6d4" class="color-btn3 w-8 h-8 rounded-lg bg-cyan-500 border border-cyan-600"></button>
-                                        <button data-color="#22c55e" class="color-btn3 w-8 h-8 rounded-lg bg-lime-500 border border-lime-600"></button>
-                                        <button data-color="#a16207" class="color-btn3 w-8 h-8 rounded-lg bg-amber-700 border border-amber-800"></button>
-                                        <button data-color="#6b7280" class="color-btn3 w-8 h-8 rounded-lg bg-gray-500 border border-gray-600"></button>
-                                    </div>
-                                    <label for="customColor3" class="text-xs text-gray-400">Или выбери свой цвет:</label>
-                                    <input type="color" id="customColor3" class="custom-color-picker w-full h-10 rounded-lg cursor-pointer mt-2" value="#ffffff">
-                                </div>
-                            </div>
-
-                            <!-- Action Buttons -->
-                            <div class="grid grid-cols-2 gap-4">
-                                <button id="clearBtn4" class="h-14 bg-zinc-800 hover:bg-zinc-700 transition-colors font-medium rounded-2xl flex items-center justify-center gap-3">
-                                    <i class="fas fa-trash"></i>
-                                    <span>Очистить</span>
-                                </button>
-                                
-                                
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Navigation -->
-                <div class="flex justify-center mt-12">
-                    <div class="bg-zinc-900 px-10 py-5 rounded-3xl flex items-center gap-8">
-                        <button id="prevBtn" class="text-4xl text-zinc-400 hover:text-white transition-colors">‹</button>
-                        <div class="flex gap-5">
-                            <div class="nav-dot w-4 h-4 bg-yellow-400 rounded-full" data-index="0"></div>
-                            <div class="nav-dot w-4 h-4 bg-yellow-400/30 rounded-full" data-index="1"></div>
-                            <div class="nav-dot w-4 h-4 bg-yellow-400/30 rounded-full" data-index="2"></div>
-                            <div class="nav-dot w-4 h-4 bg-yellow-400/30 rounded-full" data-index="3"></div>
-                        </div>
-                        <button id="nextBtn" class="text-4xl text-zinc-400 hover:text-white transition-colors">›</button>
                     </div>
                 </div>
             </div>
-        </div>
+        </main>
     </div>
 
+    <script src="app.js"></script>
     <script>
-        let currentExercise = 0;
-        const totalExercises = 4;
+        const characters = [
+            { char: "永", pinyin: "yǒng", trans: "Вечность" },
+            { char: "你", pinyin: "nǐ", trans: "Ты" },
+            { char: "好", pinyin: "hǎo", trans: "Хорошо / Привет" },
+            { char: "福", pinyin: "fú", trans: "Счастье / Удача" },
+            { char: "爱", pinyin: "ài", trans: "Любовь" }
+        ];
 
-        // Initialize all canvases
-        const canvases = {
-            0: document.getElementById('drawingCanvas'),
-            1: document.getElementById('drawingCanvas2'),
-            2: document.getElementById('drawingCanvas3'),
-            3: document.getElementById('drawingCanvas4')
-        };
+        let currentCharIndex = 0;
+        const canvas = document.getElementById('practiceCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let brushSize = 16;
+        let brushColor = '#166534';
 
-        const canvasContexts = {};
-        const canvasStates = {
-            0: { brushSize: 12, brushColor: '#ffffff', isDrawing: false, paths: [], currentPath: null },
-            1: { brushSize: 12, brushColor: '#ffffff', isDrawing: false, paths: [], currentPath: null },
-            2: { brushSize: 12, brushColor: '#ffffff', isDrawing: false, paths: [], currentPath: null },
-            3: { brushSize: 12, brushColor: '#ffffff', isDrawing: false, paths: [], currentPath: null }
-        };
+        function init() {
+            renderTabs();
+            setupCanvas();
+            updateDisplay();
+        }
 
-        // Initialize all canvases
-        function initCanvas(index) {
-            const canvas = canvases[index];
-            const ctx = canvas.getContext('2d');
-            canvasContexts[index] = ctx;
+        function renderTabs() {
+            const tabsContainer = document.getElementById('charTabs');
+            tabsContainer.innerHTML = '';
+            characters.forEach((c, i) => {
+                const btn = document.createElement('button');
+                btn.className = `char-tab ${i === currentCharIndex ? 'active' : ''}`;
+                btn.textContent = `${c.char} ${c.pinyin}`;
+                btn.onclick = () => selectChar(i);
+                tabsContainer.appendChild(btn);
+            });
+        }
 
-            function resizeCanvas() {
-                const container = canvas.parentElement;
-                const size = Math.min(container.clientWidth - 40, container.clientHeight - 40);
-                canvas.width = size;
-                canvas.height = size;
-                
+        function selectChar(index) {
+            currentCharIndex = index;
+            renderTabs();
+            updateDisplay();
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function updateDisplay() {
+            const c = characters[currentCharIndex];
+            document.getElementById('charTitle').textContent = `${c.char} — ${c.trans}`;
+            document.getElementById('charSubtitle').textContent = `${c.pinyin} • ${c.trans.toLowerCase()}`;
+            document.getElementById('charDisplay').textContent = c.char;
+        }
+
+        function setupCanvas() {
+            function resize() {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
                 ctx.lineCap = 'round';
                 ctx.lineJoin = 'round';
-                ctx.strokeStyle = canvasStates[index].brushColor;
-                ctx.lineWidth = canvasStates[index].brushSize;
+                ctx.strokeStyle = brushColor;
+                ctx.lineWidth = brushSize;
             }
+            window.addEventListener('resize', resize);
+            resize();
 
-            resizeCanvas();
-            window.addEventListener('resize', resizeCanvas);
-
-            // Drawing logic
-            function startDrawing(e) {
-    canvasStates[index].isDrawing = true;
-    draw(e);
-}
-            function stopDrawing() {
-                canvasStates[index].isDrawing = false;
-                ctx.beginPath();
-            }
-
-            function draw(e) {
-    if (!canvasStates[index].isDrawing) return;
-
+            const start = (e) => { isDrawing = true; draw(e); };
+            const stop = () => { isDrawing = false; ctx.beginPath(); };
+            const draw = (e) => {
+                if (!isDrawing) return;
                 const rect = canvas.getBoundingClientRect();
-                let x, y;
-
-                if (e.touches) {
-                    x = e.touches[0].clientX - rect.left;
-                    y = e.touches[0].clientY - rect.top;
-                } else {
-                    x = e.clientX - rect.left;
-                    y = e.clientY - rect.top;
-                }
-
+                const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+                const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
                 ctx.lineTo(x, y);
                 ctx.stroke();
                 ctx.beginPath();
                 ctx.moveTo(x, y);
-            }
+            };
 
-            // Mouse events
-            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousedown', start);
             canvas.addEventListener('mousemove', draw);
-            canvas.addEventListener('mouseup', stopDrawing);
-            canvas.addEventListener('mouseout', stopDrawing);
-
-            // Touch events
-            canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDrawing(e); });
+            window.addEventListener('mouseup', stop);
+            canvas.addEventListener('touchstart', (e) => { e.preventDefault(); start(e); });
             canvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e); });
-            canvas.addEventListener('touchend', (e) => { e.preventDefault(); stopDrawing(); });
+            window.addEventListener('touchend', stop);
         }
 
-        // Initialize all canvases on load
-        window.addEventListener('load', () => {
-            for (let i = 0; i < totalExercises; i++) {
-                initCanvas(i);
-            }
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (window.showToast) window.showToast('Холст очищен', 'info');
         });
 
-        // Clear buttons for all exercises
-        for (let i = 0; i < totalExercises; i++) {
-            const clearBtn = document.getElementById(`clearBtn${i === 0 ? '' : i + 1}`);
-            if (clearBtn) {
-                clearBtn.addEventListener('click', () => {
-                    const exerciseIndex = i;
-                    if (canvasContexts[exerciseIndex]) {
-                        canvasContexts[exerciseIndex].clearRect(0, 0, canvases[exerciseIndex].width, canvases[exerciseIndex].height);
-                    }
-                });
-            }
+        function handleComplete() {
+            if (window.addXP) window.addXP(150);
+            if (window.showToast) window.showToast('Отличная работа! +150 XP', 'success');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Auto move to next char
+            setTimeout(() => {
+                selectChar((currentCharIndex + 1) % characters.length);
+            }, 1000);
         }
 
-        // Brush size sliders for all exercises
-        for (let i = 0; i < totalExercises; i++) {
-            const brushSlider = document.getElementById(`brushSlider${i || ''}`);
-            const brushSizeValue = document.getElementById(`brushSizeValue${i || ''}`);
-            
-            if (brushSlider && brushSizeValue) {
-                brushSlider.addEventListener('input', () => {
-                    canvasStates[i].brushSize = parseInt(brushSlider.value);
-                    brushSizeValue.textContent = `${canvasStates[i].brushSize} px`;
-                    if (canvasContexts[i]) canvasContexts[i].lineWidth = canvasStates[i].brushSize;
-                });
-            }
-        }
-
-        // Color buttons for all exercises
-        for (let i = 0; i < totalExercises; i++) {
-            const colorBtns = document.querySelectorAll(`.color-btn${i}`);
-            colorBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    canvasStates[i].brushColor = btn.dataset.color;
-                    if (canvasContexts[i]) canvasContexts[i].strokeStyle = canvasStates[i].brushColor;
-                    
-                    // Visual feedback - remove ring from all, add to clicked
-                    colorBtns.forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-offset-zinc-900'));
-                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-offset-zinc-900');
-                    
-                    // Determine ring color based on button color
-                    if (btn.dataset.color === '#ffffff') {
-                        btn.classList.add('ring-white');
-                    } else {
-                        btn.classList.add('ring-yellow-400');
-                    }
-                });
-            });
-
-            // Custom color picker for each exercise
-            const customColorPicker = document.getElementById(`customColor${i}`);
-            if (customColorPicker) {
-                customColorPicker.addEventListener('change', () => {
-                    canvasStates[i].brushColor = customColorPicker.value;
-                    if (canvasContexts[i]) canvasContexts[i].strokeStyle = canvasStates[i].brushColor;
-                    
-                    // Remove ring from all preset buttons
-                    colorBtns.forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-offset-zinc-900', 'ring-white', 'ring-yellow-400'));
-                });
-                
-                customColorPicker.addEventListener('input', () => {
-                    canvasStates[i].brushColor = customColorPicker.value;
-                    if (canvasContexts[i]) canvasContexts[i].strokeStyle = canvasStates[i].brushColor;
-                });
-            }
-        }
-
-        // Navigation function
-        function showExercise(index) {
-
-        
-
-            if (index < 0 || index >= totalExercises) return;
-            
-            currentExercise = index;
-            
-            // Hide all exercises
-            document.querySelectorAll('.exercise-content').forEach(el => {
-                el.classList.add('hidden');
-            });
-            
-            // Show current exercise
-            document.querySelector(`.exercise-content[data-exercise="${index}"]`).classList.remove('hidden');
-            
-            // Update navigation dots
-            document.querySelectorAll('.nav-dot').forEach((dot, i) => {
-                if (i === index) {
-                    dot.classList.remove('bg-yellow-400/30');
-                    dot.classList.add('bg-yellow-400');
-                } else {
-                    dot.classList.add('bg-yellow-400/30');
-                    dot.classList.remove('bg-yellow-400');
-                }
-            });
-
-            // фикс canvas при переключении
-const canvas = canvases[index];
-const ctx = canvasContexts[index];
-
-if (canvas && ctx) {
-    const container = canvas.parentElement;
-    const size = Math.min(container.clientWidth - 40, container.clientHeight - 40);
-
-    canvas.width = size;
-    canvas.height = size;
-
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = canvasStates[index].brushColor;
-    ctx.lineWidth = canvasStates[index].brushSize;
-}
-        }
-
-        // Navigation buttons
-        document.getElementById('prevBtn').addEventListener('click', () => {
-            const newIndex = (currentExercise - 1 + totalExercises) % totalExercises;
-            showExercise(newIndex);
-        });
-
-        document.getElementById('nextBtn').addEventListener('click', () => {
-            const newIndex = (currentExercise + 1) % totalExercises;
-            showExercise(newIndex);
-        });
-
-        // Navigation dots click
-        document.querySelectorAll('.nav-dot').forEach(dot => {
-            dot.addEventListener('click', () => {
-                const index = parseInt(dot.dataset.index);
-                showExercise(index);
+        document.querySelectorAll('.brush-size-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.brush-size-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                brushSize = parseInt(btn.dataset.size);
+                ctx.lineWidth = brushSize;
             });
         });
+
+        document.querySelectorAll('.color-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.color-btn').forEach(b => b.style.borderColor = 'transparent');
+                btn.style.borderColor = 'var(--accent)';
+                brushColor = btn.dataset.color;
+                ctx.strokeStyle = brushColor;
+            });
+        });
+
+        document.getElementById('customColor').addEventListener('input', (e) => {
+            brushColor = e.target.value;
+            ctx.strokeStyle = brushColor;
+        });
+
+        init();
     </script>
 </body>
 </html>

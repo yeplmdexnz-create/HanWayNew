@@ -1,260 +1,413 @@
-<!DOCTYPE html> <!--login and register page-->
-<html lang="ru">    
+<!DOCTYPE html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HanWay — Личный кабинет</title>
+    <title>HanWay — Ваш Дашборд</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 
     <style>
-        body {
-            font-family: 'Inter', system-ui, sans-serif;
+        .profile-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 32px;
+            box-shadow: var(--shadow);
         }
 
-        .sidebar-active {
-            background-color: #1f2937;
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(20, 1fr);
+            gap: 6px;
+        }
+
+        .heatmap-cell {
+            aspect-ratio: 1;
+            border-radius: 4px;
+            background: var(--border);
+            transition: var(--transition);
+        }
+
+        .heatmap-cell.active {
+            background: var(--accent);
+            opacity: var(--op);
+        }
+
+        .heatmap-cell:hover {
+            transform: scale(1.4);
+            z-index: 10;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .leaderboard-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+
+        .leaderboard-row:hover {
+            background: var(--accent-glow);
+        }
+
+        .level-badge {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
             color: white;
-            border-left: 4px solid #dc2626;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            box-shadow: var(--glow);
         }
-
-        .progress-circle {
-            background: conic-gradient(#22c55e 0deg 320deg, #27272a 320deg 360deg);
-            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
         }
-
-        .stat-card {
-            transition: all 0.3s ease;
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
         }
-        .stat-card:hover {
-            transform: translateY(-4px);
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
         }
     </style>
 </head>
-<body class="bg-zinc-950 text-white min-h-screen">
+<body class="h-screen overflow-hidden">
 
-    <div class="flex h-screen overflow-hidden">
+    <div class="flex h-full">
 
         <!-- SIDEBAR -->
-        <div class="w-72 bg-black border-r border-zinc-800 flex flex-col">
-            <div class="p-6 flex items-center gap-3 border-b border-zinc-800">
-                <img src="img/hanway-logo.png" alt="HanWay Logo" class="w-10 h-10 object-contain">
-                <span class="text-3xl font-bold tracking-tighter">HanWay</span>
-            </div>
-
-            <div class="flex-1 p-4 space-y-1 overflow-y-auto">
-                <a href="main.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
-                    <i class="fas fa-home w-5"></i>
-                    <span>Главная</span>
-                </a>
-                <a href="library.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
-                    <i class="fas fa-book w-5"></i>
-                    <span>Обучение</span>
-                </a>
-                <a href="practice.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
-                    <i class="fas fa-pen-nib w-5"></i>
-                    <span>Практика</span>
-                </a>
-                <a href="money.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
-                    <i class="fas fa-dollar-sign w-5"></i>
-                    <span>Тарифы</span>
-                </a>
-                <a href="profile.html" class="sidebar-active flex items-center gap-3 px-4 py-3 rounded-2xl">
-                    <i class="fas fa-user w-5"></i>
-                    <span>Профиль</span>
+        <aside class="w-80 glass border-r border-border flex flex-col z-50">
+            <div class="p-8">
+                <a href="main.html" class="logo-container">
+                    <img src="img/icon.png" alt="HanWay" class="h-14 w-auto object-contain">
                 </a>
             </div>
 
-            <!-- Premium Block -->
-            <div class="mx-4 mb-6 bg-gradient-to-br from-purple-900/30 to-zinc-900 border border-purple-500/30 rounded-3xl p-5">
-                <p class="text-purple-400 text-sm font-semibold flex items-center gap-2">
-                    <i class="fas fa-crown"></i> PREMIUM
-                </p>
-                <p class="text-sm mt-2 text-zinc-300">Открой полный доступ к HSK 6 и всем функциям</p>
-                <button class="mt-5 w-full bg-purple-600 hover:bg-purple-700 py-3 rounded-2xl text-sm font-medium transition-colors">
-                    Улучшить до Premium
+            <nav class="flex-1 px-4 space-y-2">
+                <a href="main.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-home w-6"></i> Главная
+                </a>
+                <a href="library.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-book w-6"></i> Библиотека
+                </a>
+                <a href="practice.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-pen-nib w-6"></i> Практика
+                </a>
+                <a href="money.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-dollar-sign w-6"></i> Тарифы
+                </a>
+                <a href="profile.html" class="sidebar-link active flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-user w-6"></i> Профиль
+                </a>
+            </nav>
+
+            <div class="p-6">
+                <div class="bg-accent/10 p-6 rounded-[32px] border border-accent/20">
+                    <p class="text-accent text-[10px] font-bold uppercase tracking-widest mb-4">ВАШ СТАТУС: ULTRA</p>
+                    <button onclick="window.addXP(100)" class="w-full py-3 bg-accent text-white rounded-2xl font-bold text-xs hover:scale-105 transition-all">ТЕСТ XP (+100)</button>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-border">
+                <button id="logoutBtn" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold w-full text-left">
+                    <i class="fas fa-sign-out-alt w-6"></i> Выйти
                 </button>
             </div>
-
-            <div class="p-4 border-t border-zinc-800 mt-auto">
-                <button class="flex items-center gap-3 text-red-500 hover:text-red-400 w-full py-3 px-4 rounded-2xl hover:bg-zinc-900 transition-colors">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>Выйти из аккаунта</span>
-                </button>
-            </div>
-        </div>
+        </aside>
 
         <!-- MAIN CONTENT -->
-        <div class="flex-1 overflow-auto">
-            <div class="p-8 pb-12">
+        <main class="flex-1 overflow-auto bg-primary relative p-8 lg:p-12">
+            <div class="max-w-6xl mx-auto space-y-12">
                 
-                <!-- Top Header -->
-                <div class="flex flex-col lg:flex-row justify-between items-start gap-8 mb-10">
-                    <div class="flex items-center gap-6">
-                        <div class="relative">
+                <!-- Profile Header -->
+                <div class="flex flex-col lg:flex-row justify-between items-center gap-10">
+                    <div class="flex items-center gap-10">
+                        <div class="relative group">
                             <img id="userAvatar" src="./img/man.png" 
-                                 alt="Аватар" 
-                                 class="w-28 h-28 rounded-3xl object-cover border-4 border-red-500 shadow-xl">
-                            <label for="avatarUpload" class="absolute bottom-0 right-0 bg-red-600 hover:bg-red-700 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer transition-colors">
-                                <i class="fas fa-camera text-white text-sm"></i>
+                                 onerror="this.src='https://ui-avatars.com/api/?name=User&background=166534&color=fff&size=128';"
+                                 class="w-40 h-40 rounded-[48px] object-cover border-4 border-accent shadow-2xl transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute -bottom-4 -right-4 level-badge" id="mainLevelBadge">1</div>
+                            <label for="avatarUpload" class="absolute top-2 right-2 bg-white/20 backdrop-blur-md text-white w-10 h-10 rounded-2xl flex items-center justify-center cursor-pointer opacity-0 group-hover:opacity-100 transition-all">
+                                <i class="fas fa-camera"></i>
                             </label>
-                            <input type="file" id="avatarUpload" accept="image/*" class="hidden">
+                            <input type="file" id="avatarUpload" class="hidden">
                         </div>
-                        <div>
-                            <h1 id="userGreeting" class="text-4xl font-bold">Привет, Александр! 👋</h1>
-                            <p class="text-zinc-400 mt-1">Сегодня отличный день, чтобы выучить пару новых иероглифов.</p>
-                            <div class="mt-4 inline-flex items-center gap-3 bg-zinc-900 px-5 py-2.5 rounded-full text-sm">
-                                <span class="text-yellow-400 font-medium">HSK 3</span> 
-                                <span class="text-zinc-500">•</span>
-                                <span>42 дня в пути</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="flex items-center gap-4">
-                        <div class="bg-zinc-900 px-7 py-5 rounded-3xl flex items-center gap-4">
-                            <div class="text-5xl">🔥</div>
-                            <div>
-                                <p class="text-sm text-zinc-400">Текущая серия</p>
-                                <p class="text-2xl font-bold">14 дней</p>
-                            </div>
-                        </div>
-
-                        <button class="bg-red-600 hover:bg-red-700 px-8 py-5 rounded-3xl font-semibold flex items-center gap-3 transition-all active:scale-95">
-                            Продолжить обучение
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Progress HSK -->
-                <div class="mb-12">
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="text-2xl font-semibold flex items-center gap-3">
-                            <span class="text-green-500">●</span> 
-                            Прогресс по уровням HSK
-                        </h2>
-                        <a href="library.html" class="text-red-500 hover:text-red-400 flex items-center gap-1 text-sm">
-                            Все уровни <span class="text-lg leading-none">→</span>
-                        </a>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <!-- HSK 1 -->
-                        <div class="stat-card bg-zinc-900 rounded-3xl p-7">
-                            <span class="text-xs bg-green-500/20 text-green-400 px-4 py-1.5 rounded-full">Завершено</span>
-                            <p class="mt-6 font-semibold text-lg">HSK 1 • Начальный</p>
-                            <p class="text-sm text-zinc-400">150/150 слов</p>
-                            <div class="mt-10 w-32 h-32 mx-auto rounded-full progress-circle flex items-center justify-center text-4xl font-bold text-green-400 border-8 border-zinc-950">
-                                100%
-                            </div>
-                        </div>
-
-                        <!-- HSK 2 -->
-                        <div class="stat-card bg-zinc-900 rounded-3xl p-7">
-                            <span class="text-xs bg-green-500/20 text-green-400 px-4 py-1.5 rounded-full">Завершено</span>
-                            <p class="mt-6 font-semibold text-lg"> • Базовый</p>
-                            <p class="text-sm text-zinc-400">300/300 слов</p>
-                            <div class="mt-10 w-32 h-32 mx-auto rounded-full progress-circle flex items-center justify-center text-4xl font-bold text-green-400 border-8 border-zinc-950">
-                                100%
-                            </div>
-                        </div>
-
-                        <!-- HSK 3 -->
-                        <div class="stat-card bg-zinc-900 rounded-3xl p-7">
-                            <span class="text-xs bg-yellow-500/20 text-yellow-400 px-4 py-1.5 rounded-full">В процессе</span>
-                            <p class="mt-6 font-semibold text-lg">HSK 3 • Средний</p>
-                            <p class="text-sm text-zinc-400">390/600 слов</p>
-                            <div class="mt-10 w-32 h-32 mx-auto rounded-full progress-circle flex items-center justify-center text-4xl font-bold text-yellow-400 border-8 border-zinc-950" 
-                                 style="background: conic-gradient(#eab308 0deg 234deg, #27272a 234deg 360deg);">
-                                65%
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
-                    <!-- Activity -->
-                    <div class="lg:col-span-3 bg-zinc-900 rounded-3xl p-8">
-                        <h3 class="font-semibold mb-6">Активность за неделю</h3>
-                        <div class="h-80 flex items-end gap-8 pt-10">
-                            <div class="flex-1 h-[45%] bg-emerald-500/60 rounded-t-xl"></div>
-                            <div class="flex-1 h-[55%] bg-emerald-500/70 rounded-t-xl"></div>
-                            <div class="flex-1 h-[35%] bg-emerald-500/60 rounded-t-xl"></div>
-                            <div class="flex-1 h-[75%] bg-emerald-500/80 rounded-t-xl"></div>
-                            <div class="flex-1 h-[88%] bg-emerald-500 rounded-t-xl"></div>
-                            <div class="flex-1 h-[65%] bg-emerald-500/70 rounded-t-xl"></div>
-                            <div class="flex-1 h-[50%] bg-emerald-500/60 rounded-t-xl"></div>
-                        </div>
-                        <div class="flex justify-between text-xs text-zinc-400 mt-4 px-1">
-                            <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
-                        </div>
-                    </div>
-
-                    <!-- Achievements -->
-                    <div class="lg:col-span-2 bg-zinc-900 rounded-3xl p-8">
-                        <h3 class="font-semibold mb-6 flex items-center gap-2">
-                            <i class="fas fa-trophy text-yellow-400"></i> 
-                            Последние достижения
-                        </h3>
                         <div class="space-y-4">
-                            <div class="flex gap-4 bg-zinc-800/60 p-5 rounded-2xl">
-                                <span class="text-4xl">⭐</span>
-                                <div>
-                                    <p class="font-medium">Первые шаги</p>
-                                    <p class="text-sm text-zinc-400">Выучено 100 слов</p>
+                            <h1 id="userGreeting" class="text-5xl lg:text-6xl font-black tracking-tighter">Привет, Александр!</h1>
+                            <div class="flex items-center gap-6">
+                                <div class="space-y-1">
+                                    <p class="text-[10px] font-bold text-secondary uppercase tracking-widest">Прогресс уровня</p>
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-64 bg-secondary h-3 rounded-full overflow-hidden border border-border">
+                                            <div id="mainXPBar" class="bg-accent h-full transition-all duration-1000 shadow-glow" style="width: 25%"></div>
+                                        </div>
+                                        <span id="mainXPText" class="font-bold text-sm">250 / 1000 XP</span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="flex gap-4 bg-zinc-800/60 p-5 rounded-2xl">
-                                <span class="text-4xl">🖋️</span>
-                                <div>
-                                    <p class="font-medium">Мастер каллиграфии</p>
-                                    <p class="text-sm text-zinc-400">50 иероглифов без ошибок</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4 bg-zinc-800/60 p-5 rounded-2xl">
-                                <span class="text-4xl">⚡</span>
-                                <div>
-                                    <p class="font-medium">Спринтер</p>
-                                    <p class="text-sm text-zinc-400">14 дней подряд</p>
+                                <div class="h-10 w-[1px] bg-border mx-2"></div>
+                                <div class="flex items-center gap-4">
+                                    <div class="text-4xl">🔥</div>
+                                    <div>
+                                        <p class="text-[10px] font-bold text-secondary uppercase tracking-widest">Ударный режим</p>
+                                        <p class="text-2xl font-black">14 дней</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <button class="mt-8 w-full py-4 border border-zinc-700 hover:border-zinc-500 rounded-2xl text-sm font-medium transition-colors">
-                            Посмотреть все достижения (12/48)
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid lg:grid-cols-3 gap-8">
+                    
+                    <!-- Learning Consistency -->
+                    <div class="lg:col-span-2 profile-card card-glow space-y-6">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-xl font-black tracking-tight">Активность обучения</h3>
+                            <span class="text-[10px] font-bold text-secondary uppercase tracking-widest">Последние 140 дней</span>
+                        </div>
+                        <div class="heatmap-grid" id="heatmap">
+                            <!-- Injected by JS -->
+                        </div>
+                        <div class="flex justify-between pt-4 border-t border-border">
+                            <div class="flex gap-10">
+                                <div>
+                                    <p class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Слов выучено</p>
+                                    <p class="text-2xl font-black" id="statLearned">0</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Время в приложении</p>
+                                    <p class="text-2xl font-black" id="sessionTimer">00:00:00</p>
+                                </div>
+                            </div>
+                            <button onclick="downloadReport()" class="text-accent font-bold text-xs uppercase tracking-widest hover:opacity-80">Скачать отчет <i class="fas fa-download ml-2"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard -->
+                    <div class="profile-card card-glow space-y-6">
+                        <h3 class="text-xl font-black tracking-tight flex items-center gap-3">
+                            <i class="fas fa-medal text-accent"></i> Лидерборд
+                        </h3>
+                        <div class="space-y-1 max-h-[260px] overflow-y-auto pr-2 custom-scrollbar">
+                            <div class="leaderboard-row">
+                                <span class="font-black text-accent w-6">1</span>
+                                <img src="https://ui-avatars.com/api/?name=Li+Wei&background=random" class="w-10 h-10 rounded-xl">
+                                <div class="flex-1">
+                                    <p class="font-bold text-sm">Li Wei</p>
+                                    <p class="text-[10px] font-bold text-secondary">48,200 XP</p>
+                                </div>
+                                <i class="fas fa-crown text-yellow-500"></i>
+                            </div>
+                            <div class="leaderboard-row bg-accent/5 border border-accent/10">
+                                <span class="font-black text-accent w-6">2</span>
+                                <img id="userAvatarSmall" src="./img/man.png" class="w-10 h-10 rounded-xl border-2 border-accent">
+                                <div class="flex-1">
+                                    <p class="font-bold text-sm">Вы (Александр)</p>
+                                    <p class="text-[10px] font-bold text-secondary" id="userXPStat">1,250 XP</p>
+                                </div>
+                            </div>
+                            <div class="leaderboard-row">
+                                <span class="font-black text-secondary w-6">3</span>
+                                <img src="https://ui-avatars.com/api/?name=Sarah+J&background=random" class="w-10 h-10 rounded-xl">
+                                <div class="flex-1">
+                                    <p class="font-bold text-sm">Sarah J.</p>
+                                    <p class="text-[10px] font-bold text-secondary">980 XP</p>
+                                </div>
+                            </div>
+                            <div class="leaderboard-row opacity-60">
+                                <span class="font-black text-secondary w-6">4</span>
+                                <img src="https://ui-avatars.com/api/?name=Chen+H&background=random" class="w-10 h-10 rounded-xl">
+                                <div class="flex-1">
+                                    <p class="font-bold text-sm">Chen H.</p>
+                                    <p class="text-[10px] font-bold text-secondary">850 XP</p>
+                                </div>
+                            </div>
+                            <div class="leaderboard-row opacity-60">
+                                <span class="font-black text-secondary w-6">5</span>
+                                <img src="https://ui-avatars.com/api/?name=Emma+W&background=random" class="w-10 h-10 rounded-xl">
+                                <div class="flex-1">
+                                    <p class="font-bold text-sm">Emma W.</p>
+                                    <p class="text-[10px] font-bold text-secondary">720 XP</p>
+                                </div>
+                            </div>
+                            <div class="leaderboard-row opacity-60">
+                                <span class="font-black text-secondary w-6">6</span>
+                                <img src="https://ui-avatars.com/api/?name=Takumi+F&background=random" class="w-10 h-10 rounded-xl">
+                                <div class="flex-1">
+                                    <p class="font-bold text-sm">Takumi F.</p>
+                                    <p class="text-[10px] font-bold text-secondary">640 XP</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="w-full py-3 glass border border-border rounded-2xl font-bold text-[10px] uppercase tracking-[0.2em] hover:border-accent transition-all">
+                            Посмотреть всех
                         </button>
+                    </div>
+
+                </div>
+
+                <!-- Learning Paths -->
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="p-8 bg-secondary border border-border rounded-[40px] space-y-6">
+                        <div class="w-16 h-16 bg-white rounded-3xl flex items-center justify-center text-3xl shadow-sm">🏛</div>
+                        <h4 class="text-xl font-bold">Академический путь</h4>
+                        <p class="text-sm text-secondary font-medium">Подготовка к HSK 4-6 с фокусом на грамматику и письмо.</p>
+                        <div class="pt-4"><span class="text-accent font-bold text-xs uppercase">В процессе: 12%</span></div>
+                    </div>
+                    <div class="p-8 bg-secondary border border-border rounded-[40px] space-y-6">
+                        <div class="w-16 h-16 bg-white rounded-3xl flex items-center justify-center text-3xl shadow-sm">💼</div>
+                        <h4 class="text-xl font-bold">Деловой китайский</h4>
+                        <p class="text-sm text-secondary font-medium">Терминология для переговоров и ведения бизнеса в Китае.</p>
+                        <div class="pt-4"><span class="text-secondary font-bold text-xs uppercase">Начать курс</span></div>
+                    </div>
+                    <div class="p-8 bg-accent/10 border border-accent/20 rounded-[40px] space-y-6">
+                        <div class="w-16 h-16 bg-white rounded-3xl flex items-center justify-center text-3xl shadow-sm">🚀</div>
+                        <h4 class="text-xl font-bold">Интенсив 30 дней</h4>
+                        <p class="text-sm text-secondary font-medium">Максимальное погружение для тех, кто едет в Китай завтра.</p>
+                        <div class="pt-4"><span class="text-secondary font-bold text-xs uppercase">Заблокировано</span></div>
                     </div>
                 </div>
             </div>
-        </div>
+        </main>
     </div>
 
-<script>
-    // Load user data from localStorage
-    window.addEventListener('load', function() {
-        const userName = localStorage.getItem('userName') || 'Пользователь';
-        const userAvatar = localStorage.getItem('userAvatar') || './img/man.png';
-        
-        document.getElementById('userGreeting').textContent = `Привет, ${userName}! 👋`;
-        document.getElementById('userAvatar').src = userAvatar;
-    });
+    <script src="app.js"></script>
+    <script>
+        function updateUI() {
+            const xp = parseInt(localStorage.getItem('userXP') || 0);
+            const level = parseInt(localStorage.getItem('userLevel') || 1);
+            const userName = localStorage.getItem('userName') || 'Александр';
+            const userAvatar = localStorage.getItem('userAvatar') || './img/man.png';
+            const nextLevelXP = level * 1000;
+            const progress = (xp / nextLevelXP) * 100;
+            const learnedCount = JSON.parse(localStorage.getItem('learnedWords') || '[]').length;
 
-    // Handle avatar upload
-    document.getElementById('avatarUpload').addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const dataURL = e.target.result;
-                document.getElementById('userAvatar').src = dataURL;
-                localStorage.setItem('userAvatar', dataURL);
-            };
-            reader.readAsDataURL(file);
+            // Init timer from stored total seconds
+            const totalSec = parseInt(localStorage.getItem('totalSeconds') || '0');
+            const h = Math.floor(totalSec / 3600);
+            const m = Math.floor((totalSec % 3600) / 60);
+            const s = totalSec % 60;
+            const timerEl = document.getElementById('sessionTimer');
+            if (timerEl) timerEl.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+
+            document.getElementById('userGreeting').textContent = `Привет, ${userName}!`;
+            document.getElementById('userAvatar').src = userAvatar;
+            document.getElementById('userAvatarSmall').src = userAvatar;
+            document.getElementById('mainLevelBadge').textContent = level;
+            document.getElementById('mainXPBar').style.width = `${progress}%`;
+            document.getElementById('mainXPText').textContent = `${xp} / ${nextLevelXP} XP`;
+            document.getElementById('statLearned').textContent = learnedCount;
+            document.getElementById('userXPStat').textContent = `${xp + (level-1)*1000} XP`;
         }
-    });
-</script>
 
+        function createHeatmap() {
+            const heatmap = document.getElementById('heatmap');
+            heatmap.innerHTML = '';
+            const activity = JSON.parse(localStorage.getItem('userActivity') || '{}');
+            
+            // Seed mock data if empty
+            if (Object.keys(activity).length === 0) {
+                const now = new Date();
+                for (let i = 0; i < 60; i++) {
+                    if (Math.random() > 0.6) {
+                        const d = new Date(now);
+                        d.setDate(d.getDate() - i);
+                        activity[d.toISOString().split('T')[0]] = Math.floor(Math.random() * 5) + 1;
+                    }
+                }
+                localStorage.setItem('userActivity', JSON.stringify(activity));
+            }
+
+            const now = new Date();
+            for (let i = 139; i >= 0; i--) {
+                const d = new Date(now);
+                d.setDate(d.getDate() - i);
+                const dateStr = d.toISOString().split('T')[0];
+                const count = activity[dateStr] || 0;
+                
+                const cell = document.createElement('div');
+                cell.className = 'heatmap-cell';
+                if (count > 0) {
+                    cell.classList.add('active');
+                    const intensity = Math.min(count / 5, 1);
+                    cell.style.setProperty('--op', intensity);
+                }
+                cell.title = `${dateStr}: ${count} действий`;
+                heatmap.appendChild(cell);
+            }
+        }
+
+        function downloadReport() {
+            const xp = localStorage.getItem('userXP') || 0;
+            const level = localStorage.getItem('userLevel') || 1;
+            const learnedCount = JSON.parse(localStorage.getItem('learnedWords') || '[]').length;
+            const totalSec = parseInt(localStorage.getItem('totalSeconds') || '0');
+            const userName = localStorage.getItem('userName') || 'Александр';
+            
+            const h = Math.floor(totalSec / 3600);
+            const m = Math.floor((totalSec % 3600) / 60);
+            
+            const reportContent = `
+HanWay - Отчет об обучении
+--------------------------
+Пользователь: ${userName}
+Уровень: ${level}
+Всего XP: ${xp}
+Выучено слов: ${learnedCount}
+Время в приложении: ${h}ч ${m}м
+Дата отчета: ${new Date().toLocaleDateString()}
+--------------------------
+Продолжайте в том же духе!
+            `;
+            
+            const blob = new Blob([reportContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `HanWay_Report_${userName}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        }
+
+        window.addEventListener('load', () => {
+            updateUI();
+            createHeatmap();
+        });
+
+        // Listen for XP updates from global window
+        const originalAddXP = window.addXP;
+        window.addXP = function(amount) {
+            originalAddXP(amount);
+            updateUI();
+        };
+
+        document.getElementById('avatarUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    localStorage.setItem('userAvatar', e.target.result);
+                    updateUI();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
 </body>
 </html>

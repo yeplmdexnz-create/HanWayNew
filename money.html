@@ -1,188 +1,226 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HanWay — Тарифы</title>
-
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 
     <style>
-        body {
-            font-family: 'Inter', system-ui, sans-serif;
-        }
-
-        .plan-card {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .plan-card:hover {
-            transform: translateY(-12px);
-            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
-        }
-
-        .plan-card.premium {
-            border: 3px solid #ffd700;
+        .pricing-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 48px;
+            padding: 56px;
+            transition: var(--transition);
             position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
-        .plan-card.premium::before {
-            content: "САМЫЙ ПОПУЛЯРНЫЙ";
+        .pricing-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow);
+            border-color: var(--accent);
+        }
+
+        .pricing-card.premium {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--accent-glow) 100%);
+            border: 2px solid var(--accent);
+        }
+
+        .badge-popular {
             position: absolute;
-            top: -14px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #ffd700;
-            color: #000;
-            font-size: 13px;
+            top: 24px;
+            right: -40px;
+            background: var(--accent);
+            color: white;
+            padding: 10px 60px;
+            transform: rotate(45deg);
+            font-size: 10px;
             font-weight: 800;
-            padding: 6px 24px;
-            border-radius: 9999px;
-            letter-spacing: 0.5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .price-tag {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .price-currency {
+            font-size: 20px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .feature-list i {
+            width: 24px;
+            height: 24px;
+            background: var(--accent-glow);
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            flex-shrink: 0;
         }
     </style>
 </head>
+<body class="h-screen overflow-hidden">
 
-<body class="bg-zinc-950 text-white min-h-screen">
-
-    <div class="flex h-screen overflow-hidden">
+    <div class="flex h-full">
 
         <!-- SIDEBAR -->
-        <div class="w-72 bg-black border-r border-zinc-800 flex flex-col">
-            <div class="p-6 flex items-center gap-3 border-b border-zinc-800">
-                <img src="img/hanway-logo.png" alt="HanWay Logo" class="w-9 h-9 object-contain">
-                <span class="text-3xl font-bold tracking-tighter">HanWay</span>
-            </div>
-
-            <div class="flex-1 p-4 space-y-1 overflow-y-auto">
-                <a href="main.html"
-                    class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
-                    <i class="fas fa-home w-5"></i><span>Главная</span>
-                </a>
-                <a href="library.html"
-                    class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
-                    <i class="fas fa-book w-5"></i><span>Обучение</span>
-                </a>
-                <a href="practice.html"
-                    class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
-                    <i class="fas fa-pen-nib w-5"></i><span>Практика</span>
-                </a>
-                <a href="money.html"
-                    class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-red-600/10 text-red-500 font-medium">
-                    <i class="fas fa-dollar-sign w-5"></i><span>Тарифы</span>
-                </a>
-                <a href="profile.html"
-                    class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-zinc-900 text-zinc-400 transition-colors">
-                    <i class="fas fa-user w-5"></i><span>Профиль</span>
+        <aside class="w-80 glass border-r border-border flex flex-col z-50">
+            <div class="p-8">
+                <a href="main.html" class="logo-container">
+                    <img src="img/icon.png" alt="HanWay" class="h-14 w-auto object-contain">
                 </a>
             </div>
 
-            <div class="p-4 border-t border-zinc-800 mt-auto">
-                <button
-                    class="flex items-center gap-3 text-red-500 hover:text-red-400 w-full py-3 px-4 rounded-2xl hover:bg-zinc-900 transition-colors">
-                    <i class="fas fa-sign-out-alt"></i><span>Выйти</span>
+            <nav class="flex-1 px-4 space-y-2">
+                <a href="main.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-home w-6"></i> Главная
+                </a>
+                <a href="library.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-book w-6"></i> Обучение
+                </a>
+                <a href="practice.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-pen-nib w-6"></i> Практика
+                </a>
+                <a href="money.html" class="sidebar-link active flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-dollar-sign w-6"></i> Тарифы
+                </a>
+                <a href="profile.html" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold">
+                    <i class="fas fa-user w-6"></i> Профиль
+                </a>
+            </nav>
+
+            <div class="p-6">
+                <div class="bg-accent/10 p-6 rounded-[32px] border border-accent/20">
+                    <p class="text-accent text-xs font-bold uppercase tracking-widest mb-2">ПОПРОБУЙТЕ FREE</p>
+                    <p class="text-sm font-medium mb-4">Первые 7 дней Premium бесплатно.</p>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-border">
+                <button id="logoutBtn" class="sidebar-link flex items-center gap-4 p-4 rounded-2xl font-bold w-full text-left">
+                    <i class="fas fa-sign-out-alt w-6"></i> Выйти
                 </button>
             </div>
-        </div>
+        </aside>
 
         <!-- MAIN CONTENT -->
-        <div class="flex-1 overflow-auto">
-            <div class="max-w-5xl mx-auto p-8 pt-10">
-
-                <div class="text-center mb-12">
-                    <div
-                        class="inline-flex items-center gap-2 bg-yellow-600 text-white text-sm font-semibold px-6 py-2.5 rounded-full mb-6">
-                        <i class="fas fa-crown"></i>
-                        ЭКСКЛЮЗИВНЫЕ ТАРИФЫ
-                    </div>
-                    <h1 class="text-5xl md:text-6xl font-bold tracking-tight">
-                        Выбери свой путь<br>в китайском
-                    </h1>
-                    <p class="text-xl text-zinc-400 mt-4 max-w-2xl mx-auto">
-                        Попробуй Premium бесплатно 30 дней. Отмена в любое время.
-                    </p>
+        <main class="flex-1 overflow-auto bg-primary relative p-8 lg:p-12">
+            <div class="max-w-6xl mx-auto py-10">
+                
+                <div class="text-center space-y-6 mb-20">
+                    <span class="bg-accent/10 text-accent px-6 py-2.5 rounded-full text-sm font-bold tracking-widest uppercase">Инвестиция в будущее</span>
+                    <h1 class="text-5xl lg:text-7xl font-bold tracking-tight">Выберите свой тариф</h1>
+                    <p class="text-secondary text-xl font-medium max-w-2xl mx-auto">Откройте безграничные возможности изучения китайского с HanWay Premium.</p>
                 </div>
 
-                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-
-                    <!-- Pro -->
-                    <div class="plan-card bg-zinc-900 border border-zinc-700 rounded-3xl p-8">
-                        <div class="text-red-400 font-semibold mb-2">PRO</div>
-                        <div class="flex items-baseline gap-2">
-                            <span class="text-6xl font-bold">99 000</span>
-                            <span class="text-zinc-400">UZS/мес</span>
+                <div class="grid lg:grid-cols-2 gap-10 max-w-5xl mx-auto">
+                    
+                    <!-- PRO Plan -->
+                    <div class="pricing-card group">
+                        <div class="mb-10">
+                            <h3 class="text-2xl font-bold mb-6">PRO Тариф</h3>
+                            <div class="price-tag">
+                                99 000 <span class="price-currency">UZS / мес</span>
+                            </div>
+                            <p class="text-secondary font-medium">Идеально для стабильного роста.</p>
                         </div>
-                        <p class="text-zinc-400 mt-6 mb-8">Отличный старт для серьёзного изучения</p>
 
-                        <ul class="space-y-4 mb-10">
-                            <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> HSK 1–3
+                        <ul class="feature-list space-y-6 mb-12 flex-1">
+                            <li class="flex items-center gap-4 font-medium">
+                                <i class="fas fa-check"></i> Доступ к HSK 1 – HSK 3
                             </li>
-                            <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> 50
-                                карточек в день</li>
-                            <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> Базовый
-                                тренажёр письма</li>
-                            <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> Статистика
-                                прогресса</li>
-                            <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> Сообщество
+                            <li class="flex items-center gap-4 font-medium">
+                                <i class="fas fa-check"></i> 100 новых слов в день
+                            </li>
+                            <li class="flex items-center gap-4 font-medium">
+                                <i class="fas fa-check"></i> Базовый тренажер письма
+                            </li>
+                            <li class="flex items-center gap-4 font-medium">
+                                <i class="fas fa-check"></i> Подробная статистика
                             </li>
                         </ul>
 
-                        <button onclick="selectPlan('pro')"
-                            class="w-full py-4 bg-zinc-800 hover:bg-zinc-700 rounded-2xl font-semibold transition-colors">
+                        <button onclick="selectPlan('pro')" class="w-full h-20 glass hover:bg-accent/10 border-border rounded-[32px] font-bold text-xl transition-all">
                             Выбрать Pro
                         </button>
                     </div>
 
-                    <!-- Premium (Рекомендуемый) -->
-                    <div
-                        class="plan-card premium bg-gradient-to-br from-zinc-900 to-zinc-950 border border-yellow-400 rounded-3xl p-8 relative">
-                        <div class="text-yellow-400 font-semibold mb-2 flex items-center gap-2">
-                            <i class="fas fa-crown"></i> PREMIUM
+                    <!-- PREMIUM Plan -->
+                    <div class="pricing-card premium">
+                        <div class="badge-popular">BEST VALUE</div>
+                        <div class="mb-10">
+                            <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                                <i class="fas fa-crown text-accent"></i> PREMIUM
+                            </h3>
+                            <div class="price-tag">
+                                159 000 <span class="price-currency">UZS / мес</span>
+                            </div>
+                            <p class="text-accent font-bold text-sm uppercase tracking-widest">При оплате за год (-20%)</p>
                         </div>
-                        <div class="flex items-baseline gap-2">
-                            <span class="text-6xl font-bold">199 000</span>
-                            <span class="text-zinc-400">UZS/мес</span>
-                        </div>
-                        <p class="text-yellow-300 mt-1 text-sm">или 159 000 UZS/мес при оплате за год (-20%)</p>
-                        <p class="text-zinc-400 mt-6 mb-8">Полное погружение с персональным AI</p>
 
-                        <ul class="space-y-4 mb-10">
-                            <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> Полный
-                                доступ HSK 1–6</li>
-                            <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i>
-                                Персональный план обучения</li>
-                            <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> Проверка
-                                произношения в реальном времени</li>
-                            <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i>
-                                Оффлайн-режим</li>
-                            <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i>
-                                Приоритетная поддержка</li>
+                        <ul class="feature-list space-y-6 mb-12 flex-1">
+                            <li class="flex items-center gap-4 font-medium">
+                                <i class="fas fa-check"></i> Все уровни HSK 1 – HSK 6
+                            </li>
+                            <li class="flex items-center gap-4 font-medium">
+                                <i class="fas fa-check"></i> Безлимитное обучение
+                            </li>
+                            <li class="flex items-center gap-4 font-medium">
+                                <i class="fas fa-check"></i> Проверка произношения (AI)
+                            </li>
+                            <li class="flex items-center gap-4 font-medium">
+                                <i class="fas fa-check"></i> Персональный куратор
+                            </li>
+                            <li class="flex items-center gap-4 font-medium">
+                                <i class="fas fa-check"></i> Офлайн режим и PDF-книги
+                            </li>
                         </ul>
 
-                        <button onclick="selectPlan('premium')"
-                            class="w-full py-4 bg-yellow-400 hover:bg-yellow-300 text-black rounded-2xl font-bold text-lg transition-all">
-                            Начать бесплатно на 30 дней
+                        <button onclick="selectPlan('premium')" class="w-full h-20 bg-accent text-white rounded-[32px] font-bold text-xl shadow-xl hover:scale-[1.02] transition-all">
+                            Начать обучение
                         </button>
+                    </div>
+
+                </div>
+
+                <div class="mt-20 text-center">
+                    <p class="text-secondary font-medium mb-10">Доверяют более 50,000 студентов по всему миру</p>
+                    <div class="flex flex-wrap justify-center gap-12 grayscale opacity-40">
+                        <i class="fab fa-apple text-4xl"></i>
+                        <i class="fab fa-google-play text-4xl"></i>
+                        <i class="fab fa-stripe text-4xl"></i>
+                        <i class="fab fa-paypal text-4xl"></i>
                     </div>
                 </div>
 
-                <div class="text-center mt-12 text-zinc-400 text-sm">
-                    Безопасная оплата • Отмена подписки в один клик • 30 дней бесплатно
-                </div>
-
             </div>
-        </div>
+        </main>
     </div>
 
+    <script src="app.js"></script>
     <script>
         function selectPlan(plan) {
-            alert(`Вы выбрали тариф: ${plan}.\n.`);
+            alert(`Тариф ${plan.toUpperCase()} выбран! Перенаправляем на страницу оплаты...`);
         }
     </script>
-
 </body>
-
 </html>
