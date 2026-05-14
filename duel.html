@@ -419,7 +419,8 @@
 
                 <div class="text-center space-y-4">
                     <h1 class="text-5xl md:text-8xl font-black tracking-tighter text-primary">Битва Иероглифов</h1>
-                    <p class="text-secondary text-lg md:text-2xl font-medium tracking-widest uppercase">Мастерство • Скорость • Победа</p>
+                    <p class="text-secondary text-lg md:text-2xl font-medium tracking-widest uppercase">Мастерство •
+                        Скорость • Победа</p>
                 </div>
 
                 <div class="radar-container" id="radar">
@@ -716,11 +717,16 @@
                 p1Score++;
                 updateProgress();
                 createParticles(btn, '#166534');
+                if (window.setPandaEmotion) window.setPandaEmotion('normal');
             } else {
                 btn.classList.add('wrong');
                 document.getElementById('mainChar').classList.add('shake');
                 setTimeout(() => document.getElementById('mainChar').classList.remove('shake'), 500);
                 createParticles(btn, '#EF4444');
+                if (window.setPandaEmotion) {
+                    window.setPandaEmotion('angry');
+                    setTimeout(() => window.setPandaEmotion('normal'), 1500);
+                }
             }
             setTimeout(nextRound, 800);
         }
@@ -748,16 +754,19 @@
                 title.textContent = 'Победа!';
                 icon.textContent = '👍';
                 if (window.addXP) window.addXP(250);
+                if (window.setPandaEmotion) window.setPandaEmotion('happy');
                 victoryExplosion();
             } else if (p1Score < p2Score) {
                 title.textContent = 'Поражение';
                 title.style.color = '#EF4444';
                 icon.textContent = '👎';
                 if (window.addXP) window.addXP(50);
+                if (window.setPandaEmotion) window.setPandaEmotion('sad');
             } else {
                 title.textContent = 'Ничья';
                 icon.textContent = '🤝';
                 if (window.addXP) window.addXP(100);
+                if (window.setPandaEmotion) window.setPandaEmotion('normal');
             }
         }
 

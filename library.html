@@ -304,6 +304,10 @@
                 learned.push(id);
                 if (window.addXP) window.addXP(50);
                 if (window.showToast) window.showToast('Слово отмечено как изученное! +50 XP', 'success');
+                if (window.setPandaEmotion) {
+                    window.setPandaEmotion('happy');
+                    setTimeout(() => window.setPandaEmotion('normal'), 2000);
+                }
             }
             localStorage.setItem('learnedWords', JSON.stringify(learned));
             renderWords();

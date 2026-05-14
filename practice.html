@@ -303,6 +303,10 @@
         function handleComplete() {
             if (window.addXP) window.addXP(150);
             if (window.showToast) window.showToast('Отличная работа! +150 XP', 'success');
+            if (window.setPandaEmotion) {
+                window.setPandaEmotion('happy');
+                setTimeout(() => window.setPandaEmotion('normal'), 2000);
+            }
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             
             // Auto move to next char
