@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. Leaderboard System
     const initLeaderboard = () => {
         let leaderboard = JSON.parse(localStorage.getItem('leaderboard'));
-        
+
         // Force re-init if old structure or empty
         if (!leaderboard || !leaderboard.some(p => p.id === 'bot1')) {
             leaderboard = [
